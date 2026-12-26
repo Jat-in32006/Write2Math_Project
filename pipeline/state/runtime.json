@@ -6,18 +6,18 @@
   "status": "RUNNING",
   "current_stage": 1,
   "created_at": "2026-12-26T15:21:00.811294+00:00",
-  "updated_at": "2026-12-26T15:21:01.339243+00:00",
+  "updated_at": "2026-12-26T15:27:21.490642+00:00",
   "stages": [
     {
       "stage": 1,
       "kernel": "jat24in/write2math-stage-1",
-      "status": "PENDING",
-      "version": null,
-      "started_at": null,
+      "status": "RUNNING",
+      "version": "1",
+      "started_at": "2026-12-26T15:27:21.490627+00:00",
       "finished_at": null,
       "retries": 0,
       "push_failures": 1,
-      "last_error": "push error: kaggle kernels push failed for jat24in/write2math-stage-1: Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py\", line 266, in <module>\n    from ..models.upload_file import UploadFile\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/models/upload_file.py\", line 22, in <module>\n    import six\nModuleNotFoundError: No module named 'six'",
+      "last_error": null,
       "metrics": null,
       "checkpoint": null
     },
