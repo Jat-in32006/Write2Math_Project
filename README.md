@@ -6,6 +6,20 @@
 
 </div>
 
+## 🖼️ How it looks
+
+These screenshots are from the live site: [write2math.vercel.app](https://write2math.vercel.app)
+
+### Home and drawing workspace
+
+![Write2Math home page](docs/screenshots/landing.png)
+
+### Sample result
+
+Upload or draw handwritten math, then review the typeset result and the editable LaTeX source.
+
+![Write2Math sample recognition result](docs/screenshots/sample-result.png)
+
 ## 📦 What is in this repo
 
 | Folder / file | What it is |
