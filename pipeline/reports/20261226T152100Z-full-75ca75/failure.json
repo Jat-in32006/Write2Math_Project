@@ -1,0 +1,102 @@
+{
+  "pipeline": "write2math-kaggle-7stage",
+  "mode": "full",
+  "run_id": "20261226T152100Z-full-75ca75",
+  "status": "FAILED",
+  "current_stage": 1,
+  "reason": "Kaggle status ERROR",
+  "failed_at": "2026-12-26T23:05:09.389821+00:00",
+  "stages": [
+    {
+      "stage": 1,
+      "kernel": "jat24in/write2math-stage-1",
+      "status": "FAILED",
+      "version": null,
+      "started_at": null,
+      "finished_at": "2026-12-26T23:05:09.389413+00:00",
+      "retries": 2,
+      "push_failures": 1,
+      "last_error": "Kaggle status ERROR",
+      "metrics": null,
+      "checkpoint": null
+    },
+    {
+      "stage": 2,
+      "kernel": "jat24in/write2math-stage-2",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
+      "retries": 0,
+      "push_failures": 0,
+      "last_error": null,
+      "metrics": null,
+      "checkpoint": null
+    },
+    {
+      "stage": 3,
+      "kernel": "jat24in/write2math-stage-3",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
+      "retries": 0,
+      "push_failures": 0,
+      "last_error": null,
+      "metrics": null,
+      "checkpoint": null
+    },
+    {
+      "stage": 4,
+      "kernel": "jat24in/write2math-stage-4",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
+      "retries": 0,
+      "push_failures": 0,
+      "last_error": null,
+      "metrics": null,
+      "checkpoint": null
+    },
+    {
+      "stage": 5,
+      "kernel": "jat24in/write2math-stage-5",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
+      "retries": 0,
+      "push_failures": 0,
+      "last_error": null,
+      "metrics": null,
+      "checkpoint": null
+    },
+    {
+      "stage": 6,
+      "kernel": "jat24in/write2math-stage-6",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
+      "retries": 0,
+      "push_failures": 0,
+      "last_error": null,
+      "metrics": null,
+      "checkpoint": null
+    },
+    {
+      "stage": 7,
+      "kernel": "jat24in/write2math-stage-7",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
+      "retries": 0,
+      "push_failures": 0,
+      "last_error": null,
+      "metrics": null,
+      "checkpoint": null
+    }
+  ]
+}
