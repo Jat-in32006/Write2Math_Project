@@ -1,0 +1,17 @@
+{
+  "id": "jat24in/write2math-smoke-stage-4",
+  "title": "Write2Math Smoke Stage 4",
+  "code_file": "write2math_stage4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "jat24in/write2math-smoke-stage-3"
+  ],
+  "model_sources": []
+}

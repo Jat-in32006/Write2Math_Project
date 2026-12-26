@@ -1,0 +1,47 @@
+{
+  "owner": "jat24in",
+  "max_retries": 1,
+  "modes": {
+    "full": {
+      "stages": [
+        {"stage": 1, "dir": "kaggle-math-ocr/pipeline_stages/real/stage1", "script": "write2math_stage1.py"},
+        {"stage": 2, "dir": "kaggle-math-ocr/pipeline_stages/real/stage2", "script": "write2math_stage2.py"},
+        {"stage": 3, "dir": "kaggle-math-ocr/pipeline_stages/real/stage3", "script": "write2math_stage3.py"},
+        {"stage": 4, "dir": "kaggle-math-ocr/pipeline_stages/real/stage4", "script": "write2math_stage4.py"},
+        {"stage": 5, "dir": "kaggle-math-ocr/pipeline_stages/real/stage5", "script": "write2math_stage5.py"},
+        {"stage": 6, "dir": "kaggle-math-ocr/pipeline_stages/real/stage6", "script": "write2math_stage6.py"},
+        {"stage": 7, "dir": "kaggle-math-ocr/pipeline_stages/real/stage7", "script": "write2math_stage7.py"}
+      ],
+      "runtime_timeout_hours": 15,
+      "queue_timeout_hours": 24
+    },
+    "smoke": {
+      "stages": [
+        {"stage": 1, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage1", "script": "write2math_stage1.py"},
+        {"stage": 2, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage2", "script": "write2math_stage2.py"},
+        {"stage": 3, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage3", "script": "write2math_stage3.py"},
+        {"stage": 4, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage4", "script": "write2math_stage4.py"},
+        {"stage": 5, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage5", "script": "write2math_stage5.py"},
+        {"stage": 6, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage6", "script": "write2math_stage6.py"},
+        {"stage": 7, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage7", "script": "write2math_stage7.py"}
+      ],
+      "runtime_timeout_hours": 1,
+      "queue_timeout_hours": 2
+    },
+    "failure_test": {
+      "stages": [
+        {"stage": 1, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage1", "script": "write2math_stage1.py"},
+        {"stage": 2, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage2", "script": "write2math_stage2.py"},
+        {"stage": 3, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage3", "script": "write2math_stage3.py"},
+        {"stage": 4, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage4", "script": "write2math_stage4.py"},
+        {"stage": 5, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage5", "script": "write2math_stage5.py"},
+        {"stage": 6, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage6", "script": "write2math_stage6.py"},
+        {"stage": 7, "dir": "kaggle-math-ocr/pipeline_stages/smoke/stage7", "script": "write2math_stage7.py"}
+      ],
+      "runtime_timeout_hours": 1,
+      "queue_timeout_hours": 2,
+      "fail_stage": 2,
+      "fail_attempt": 0
+    }
+  }
+}

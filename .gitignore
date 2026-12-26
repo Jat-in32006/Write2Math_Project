@@ -1,0 +1,5 @@
+pipeline/tmp/
+pipeline/logs/
+pipeline/artifacts/
+__pycache__/
+*.pyc

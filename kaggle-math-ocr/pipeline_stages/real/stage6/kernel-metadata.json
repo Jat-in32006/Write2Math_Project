@@ -1,0 +1,17 @@
+{
+  "id": "jat24in/write2math-stage-6",
+  "title": "Write2Math Stage 6",
+  "code_file": "write2math_stage6.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "jat24in/write2math-stage-5"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,10 @@
+{
+  "pipeline": "write2math-kaggle-7stage",
+  "run_id": "20261226T140012Z-failure_test-475a8f",
+  "mode": "smoke",
+  "final_stage": 7,
+  "selected_stage": 6,
+  "benchmark_report": "benchmark_report.json",
+  "production_export": "production_export",
+  "finished_at": "2026-12-26T14:06:42.279257+00:00"
+}

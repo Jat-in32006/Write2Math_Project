@@ -1,0 +1,17 @@
+{
+  "id": "jat24in/write2math-stage-1",
+  "title": "Write2Math Stage 1",
+  "code_file": "write2math_stage1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "jat24in/write2math-texteller-train-v4"
+  ],
+  "model_sources": []
+}

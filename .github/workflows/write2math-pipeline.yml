@@ -1,0 +1,113 @@
+name: Write2Math Kaggle Training Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Pipeline mode'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - smoke
+          - failure_test
+      action:
+        description: 'Pipeline action'
+        required: true
+        default: 'start'
+        type: choice
+        options:
+          - start
+          - tick
+          - reset
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: write2math-kaggle-pipeline
+  cancel-in-progress: false
+
+jobs:
+  orchestrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --quiet kaggle==2.2.5
+
+      - name: Write Kaggle credentials
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          username = os.environ.get('KAGGLE_USERNAME', '').strip()
+          key = os.environ.get('KAGGLE_KEY', '').strip()
+          if not username or not key:
+              raise SystemExit('Missing KAGGLE_USERNAME or KAGGLE_KEY secret')
+          path = Path.home() / '.kaggle' / 'kaggle.json'
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps({'username': username, 'key': key}), encoding='utf-8')
+          os.chmod(path, 0o600)
+          PY
+
+      - name: Advance pipeline state machine
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python pipeline/orchestrator.py --action "${{ inputs.action }}" --mode "${{ inputs.mode }}"
+          else
+            python pipeline/orchestrator.py --action tick
+          fi
+
+      - name: Commit pipeline state and reports
+        if: always()
+        run: |
+          mkdir -p pipeline/state pipeline/reports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/state pipeline/reports
+          if git diff --cached --quiet; then
+            echo "No pipeline state change"
+          else
+            git commit -m "Update Write2Math pipeline state [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+            git push
+          fi
+
+      - name: Upload pipeline logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: write2math-pipeline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            pipeline/logs
+            pipeline/reports
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Failure summary
+        if: failure()
+        run: |
+          {
+            echo "## Write2Math pipeline failed"
+            echo ""
+            echo "Check the workflow logs and the uploaded artifact for the exact stage error."
+            echo "The orchestrator will not start the next stage after a permanent failure."
+          } >> "$GITHUB_STEP_SUMMARY"
