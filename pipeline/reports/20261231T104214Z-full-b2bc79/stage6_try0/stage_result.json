@@ -1,0 +1,95 @@
+{
+  "pipeline": "write2math-kaggle-7stage",
+  "run_id": "20261231T104214Z-full-b2bc79",
+  "stage": 6,
+  "stage_name": "hard_example_mining",
+  "status": "SUCCEEDED",
+  "smoke": false,
+  "kernel": "jat24in/write2math-stage-6",
+  "timestamp": "2027-01-01T20:27:58.100746+00:00",
+  "config": {
+    "max_steps": 3000,
+    "max_examples": 60000,
+    "mine_examples": 300,
+    "lr": 3e-06,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "lr_scheduler_type": "linear",
+    "augment": false
+  },
+  "best_model": "best_model",
+  "best_model_files": 10,
+  "best_model_bytes": 1194712863,
+  "latest_model": "latest_model",
+  "val_accuracy": 0.955,
+  "prev_val_accuracy": 0.955,
+  "latest_val_accuracy": 0.955,
+  "val_exact": 191,
+  "val_total": 200,
+  "improved": false,
+  "best_stage": 4,
+  "validation_history": [
+    {
+      "stage": 1,
+      "stage_name": "baseline",
+      "val_accuracy": 0.95,
+      "latest_val_accuracy": 0.945,
+      "improved": false,
+      "selected_stage": 0
+    },
+    {
+      "stage": 2,
+      "stage_name": "architecture_hyperparameter",
+      "val_accuracy": 0.95,
+      "latest_val_accuracy": 0.95,
+      "improved": false,
+      "selected_stage": 0
+    },
+    {
+      "stage": 3,
+      "stage_name": "augmentation_synthetic",
+      "val_accuracy": 0.95,
+      "latest_val_accuracy": 0.945,
+      "improved": false,
+      "selected_stage": 0
+    },
+    {
+      "stage": 4,
+      "stage_name": "difficult_symbols",
+      "val_accuracy": 0.955,
+      "latest_val_accuracy": 0.955,
+      "improved": true,
+      "selected_stage": 4
+    },
+    {
+      "stage": 5,
+      "stage_name": "advanced_finetune",
+      "val_accuracy": 0.955,
+      "latest_val_accuracy": 0.95,
+      "improved": false,
+      "selected_stage": 4
+    },
+    {
+      "stage": 6,
+      "stage_name": "hard_example_mining",
+      "val_accuracy": 0.955,
+      "latest_val_accuracy": 0.955,
+      "improved": false,
+      "selected_stage": 4
+    }
+  ],
+  "trained_steps": 3000,
+  "train_examples": 60000,
+  "hard_symbol_examples": 9,
+  "augmentation": false,
+  "per_device_batch_size": 2,
+  "gradient_accumulation_steps": 4,
+  "device": "cuda",
+  "cuda_available": true,
+  "gpu_count": 2,
+  "vram_gb": [
+    14.56,
+    14.56
+  ],
+  "duration_seconds": 8646.204
+}
