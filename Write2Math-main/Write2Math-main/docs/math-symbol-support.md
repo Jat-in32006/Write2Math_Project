@@ -16,11 +16,11 @@ The tests check unique entries, search by name and LaTeX, insertion and caret pl
 
 ## Handwriting recognition is separate
 
-The deployed recognizer is Screen2Tex Student 104M. Its published tokenizer has 1,003 entries and contains common tokens such as `\\alpha`, `\\Gamma`, `\\partial`, `\\nabla`, `\\sum`, `\\int`, `\\mathbb`, and `\\xrightarrow`. A token being available only means the decoder can emit that text; it does not show that the image model reliably identifies the handwritten symbol.
+The deployed recognizer is the fine-tuned TexTeller v5 model, running as quantized INT8 ONNX files on CPU. On the 240-image MathWriting-human test sample, strict full-formula exact match was 226/240 (94.2%). The previous version 4 scored 223/240 (92.9%) on the same sample.
 
-On the existing 240-image held-out MathWriting sample, strict full-formula exact match was 153/240 (63.8%). Within that sample, exact full-formula match was 51/94 for formulas containing a Greek command, 2/4 for formulas containing a matrix environment, 26/42 for formulas containing a calculus command, and 64/97 for formulas containing a fraction or root. These groups overlap; each figure scores the entire formula, not an isolated symbol. The evaluation notes report Greek lookalike errors such as `\\Gamma` read as `T`, `\\theta` as `\\sigma`, and `\\omega` as `w`.
+This is one 240-image sample, so accuracy on other handwriting can be lower. The model can misread symbols that look alike. Per-symbol visual accuracy has not been measured; it would need a labeled handwriting set and a separate evaluation.
 
-The model card says the model was trained on 1.96 million formula images and publishes quantized ONNX inference files. Those files and token vocabulary do not provide a trainable checkpoint. This UI change does not fine-tune the model or claim any recognition-accuracy improvement. Per-symbol visual accuracy would require a labeled handwriting set and a separate evaluation.
+Earlier models scored lower on the same sample. Screen2Tex Student 104M had 153/240 exact matches (63.8%), with Greek lookalike errors such as `\\Gamma` read as `T`, `\\theta` as `\\sigma`, and `\\omega` as `w`. The app does not train from shared corrections yet; see [the learning data lifecycle](learning-pipeline.md).
 
 ## References
 
