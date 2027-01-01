@@ -1224,8 +1224,9 @@
   :root { --border: 0 0% 45%; --input: 5 4% 38%; }
 }
 
-/* Brand preloader: a tiny demo of the workspace, shown until the page is ready */
+/* Brand preloader: a drafting-paper title card that lifts to reveal the page */
 .preloader {
+  --crop-inset: clamp(14px, 2.2vw, 26px);
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -1233,7 +1234,8 @@
   place-items: center;
   overflow: hidden;
   background-color: hsl(var(--background));
-  transition: opacity var(--dur-overlay) var(--ease-out), visibility 0s linear var(--dur-overlay);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 560ms var(--ease-in-out);
 }
 
 /* Drafting paper: faint grid that fades out towards the edges. */
@@ -1250,7 +1252,7 @@
   animation: preloader-paper-in 420ms var(--ease-out) both;
 }
 
-/* Warm glow behind the scene. */
+/* Warm glow behind the card. */
 .preloader::after {
   content: '';
   position: absolute;
@@ -1259,167 +1261,164 @@
   animation: preloader-paper-in 600ms var(--ease-out) both;
 }
 
+/* The sheet lifts upward and uncovers the painted page. */
 .preloader.is-leaving {
-  opacity: 0;
-  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
   pointer-events: none;
 }
 
-/* Pale math symbols on the drafting paper. */
-.preloader-glyphs {
+/* Proof-sheet crop marks in the viewport corners. */
+.preloader-crop {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+  width: clamp(12px, 1.6vw, 18px);
+  height: clamp(12px, 1.6vw, 18px);
+  color: var(--palette-dust-grey);
+  transition: opacity 200ms var(--ease-out);
 }
 
-.preloader-glyph {
-  position: absolute;
-  color: rgb(164 22 26 / 9%);
-  line-height: 1;
-  user-select: none;
-  animation: preloader-glyph-in 700ms var(--ease-out) both;
+.preloader-crop-tl {
+  top: var(--crop-inset);
+  left: var(--crop-inset);
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
 }
 
-.preloader-glyph-1 { top: 12%; left: 10%; font-size: clamp(3rem, 5vw, 4.5rem); rotate: -6deg; animation-delay: 120ms; }
-.preloader-glyph-2 { top: 14%; right: 11%; font-size: clamp(2.8rem, 4.5vw, 4rem); rotate: 8deg; animation-delay: 200ms; }
-.preloader-glyph-3 { bottom: 13%; left: 13%; font-size: clamp(2.6rem, 4vw, 3.6rem); rotate: 5deg; animation-delay: 260ms; }
-.preloader-glyph-4 { bottom: 15%; right: 13%; font-size: clamp(3rem, 5vw, 4.6rem); rotate: -4deg; animation-delay: 180ms; }
-.preloader-glyph-5 { top: 44%; left: 4%; font-size: clamp(2rem, 3vw, 2.75rem); rotate: 4deg; animation-delay: 320ms; }
-.preloader-glyph-6 { bottom: 43%; right: 4%; font-size: clamp(2rem, 3vw, 2.75rem); rotate: -5deg; animation-delay: 360ms; }
+.preloader-crop-tr {
+  top: var(--crop-inset);
+  right: var(--crop-inset);
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
 
-.preloader-stage {
+.preloader-crop-bl {
+  bottom: var(--crop-inset);
+  left: var(--crop-inset);
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+
+.preloader-crop-br {
+  bottom: var(--crop-inset);
+  right: var(--crop-inset);
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.preloader-poster {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform var(--dur-overlay) var(--ease-out);
+  width: min(86vw, 720px);
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
 }
 
-.preloader.is-leaving .preloader-stage {
-  transform: scale(1.03);
+.preloader.is-leaving .preloader-poster {
+  opacity: 0;
+  transform: translateY(-14px);
 }
 
-/* Mini drawing canvas: a small model of the real input pane. */
-.preloader-card {
-  position: relative;
-  width: min(72vw, 300px);
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid hsl(var(--border));
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 14px 36px rgb(60 40 30 / 9%), 0 1px 2px rgb(60 40 30 / 6%);
-  animation: preloader-card-in 420ms var(--ease-out) both;
+.preloader.is-leaving .preloader-crop {
+  opacity: 0;
 }
 
-.preloader-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgb(122 102 92 / 9%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(122 102 92 / 9%) 1px, transparent 1px);
-  background-size: 16px 16px;
-  background-position: center;
+.preloader-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.8vw, 1.4rem);
 }
 
-.preloader-graph {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.preloader-sigma {
+  height: clamp(2.6rem, 8.6vw, 5.6rem);
+  width: auto;
+  overflow: visible;
 }
 
-.preloader-axes {
-  stroke: var(--palette-dust-grey);
-  stroke-width: 1;
-  stroke-linecap: round;
-  opacity: 0.85;
-}
-
-.preloader-curve {
-  fill: none;
+/* The Σ is drawn as one red stroke. */
+.preloader-sigma-stroke {
   stroke: var(--palette-mahogany-red);
-  stroke-width: 2.6;
+  stroke-width: 6.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: preloader-draw 950ms cubic-bezier(0.55, 0, 0.25, 1) 220ms forwards, preloader-ink-out 280ms var(--ease-out) 1240ms forwards;
+  animation: preloader-draw 700ms cubic-bezier(0.55, 0, 0.25, 1) 180ms forwards;
 }
 
-/* Red light bar that scans the ink into type. */
-.preloader-scan {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, rgb(164 22 26 / 16%), rgb(255 255 255 / 55%), transparent);
-  transform: translateX(-140%) skewX(-10deg);
-  animation: preloader-scan 620ms var(--ease-out) 1200ms forwards;
-}
-
-.preloader-formula {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
-  line-height: 1;
-  color: hsl(var(--foreground));
-  opacity: 0;
-  animation: preloader-formula-in 320ms var(--ease-out) 1460ms forwards;
-}
-
-.preloader-formula sup {
-  font-size: 0.62em;
-  line-height: 0;
-}
-
-.preloader-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.15rem;
-}
-
-.preloader-mark {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--palette-mahogany-red);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgb(164 22 26 / 22%);
-  animation: preloader-mark-in 360ms var(--ease-out) 1560ms both;
-}
-
-.preloader-word {
+.preloader-name {
   margin: 0;
-  animation: preloader-word-in 340ms var(--ease-out) 1640ms both;
+  font-size: clamp(2rem, 6.2vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--palette-mahogany-red);
+  white-space: nowrap;
 }
 
-.preloader-line {
-  position: relative;
-  width: 8rem;
-  height: 2px;
-  margin-top: 0.9rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgb(122 102 92 / 18%);
+.preloader-letter {
+  display: inline-block;
+  animation: preloader-letter-in 460ms var(--ease-out) both;
+  animation-delay: calc(620ms + var(--i) * 44ms);
 }
 
-.preloader-line-fill {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--palette-mahogany-red);
+.preloader-caption {
+  margin: clamp(0.9rem, 2.4vw, 1.5rem) 0 0;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(0.7rem, 0.62rem + 0.3vw, 0.8rem);
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted-foreground) / 70%);
+  animation: preloader-fade-up 320ms var(--ease-out) 1150ms both;
+}
+
+/* Hairline rule that typesets in under the caption. */
+.preloader-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: clamp(0.9rem, 2.6vw, 1.5rem);
+  background: rgb(122 102 92 / 26%);
   transform-origin: left center;
-  animation: preloader-fill 3000ms linear both;
+  animation: preloader-rule-in 520ms var(--ease-out) 1300ms both;
+}
+
+.preloader-meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.7rem;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: hsl(var(--muted-foreground) / 70%);
+  animation: preloader-fade-in 300ms var(--ease-out) 1450ms both;
+}
+
+/* Three proof ticks: mounted, fonts ready, page loaded. */
+.preloader-ticks {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.preloader-tick {
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgb(122 102 92 / 22%);
+  transition: background-color 220ms ease;
+}
+
+.preloader-tick.is-on {
+  background: var(--palette-mahogany-red);
+}
+
+.preloader-status {
+  transition: color 220ms ease;
+}
+
+.preloader-status.is-ready {
+  color: var(--palette-mahogany-red);
 }
 
 @keyframes preloader-paper-in {
@@ -1427,65 +1426,55 @@
   to { opacity: 1; }
 }
 
-@keyframes preloader-glyph-in {
-  from { opacity: 0; translate: 0 12px; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-@keyframes preloader-card-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 @keyframes preloader-draw {
   to { stroke-dashoffset: 0; }
 }
 
-@keyframes preloader-ink-out {
-  to { opacity: 0; }
-}
-
-@keyframes preloader-scan {
-  from { transform: translateX(-140%) skewX(-10deg); }
-  to { transform: translateX(400%) skewX(-10deg); }
-}
-
-@keyframes preloader-formula-in {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes preloader-letter-in {
+  from { opacity: 0; transform: translateY(0.3em); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes preloader-mark-in {
-  from { opacity: 0; transform: scale(0.9); filter: blur(6px); }
-  to { opacity: 1; transform: scale(1); filter: blur(0); }
-}
-
-@keyframes preloader-word-in {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes preloader-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes preloader-fill {
+@keyframes preloader-rule-in {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
+@keyframes preloader-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The homepage enters under the lifting sheet. */
+html.preloader-reveal .workspace-header {
+  animation: page-reveal-rise 520ms var(--ease-out) both;
+}
+
+html.preloader-reveal .workspace-intro {
+  animation: page-reveal-rise 600ms var(--ease-out) 40ms both;
+}
+
+html.preloader-reveal .workspace-input {
+  animation: page-reveal-rise 640ms var(--ease-out) 100ms both;
+}
+
+html.preloader-reveal .workspace-output {
+  animation: page-reveal-rise 640ms var(--ease-out) 160ms both;
+}
+
+@keyframes page-reveal-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .preloader::before,
-  .preloader::after,
-  .preloader-glyph,
-  .preloader-card,
-  .preloader-curve,
-  .preloader-scan,
-  .preloader-formula,
-  .preloader-mark,
-  .preloader-word,
-  .preloader-line-fill { animation: none; }
-  .preloader-curve { stroke-dashoffset: 0; opacity: 0; }
-  .preloader-scan { display: none; }
-  .preloader-formula { opacity: 1; transform: none; }
-  .preloader-line-fill { transform: none; }
-  .preloader.is-leaving .preloader-stage { transform: none; transition: none; }
+  .preloader-sigma-stroke { stroke-dashoffset: 0; }
+  .preloader.is-leaving .preloader-poster { transform: none; }
 }
 
 @media (max-width: 520px) {

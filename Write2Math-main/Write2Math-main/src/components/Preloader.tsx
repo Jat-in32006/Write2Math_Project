@@ -1,61 +1,102 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Sigma } from 'lucide-react';
+import { useEffect, useState, type CSSProperties } from 'react';
 
 type Phase = 'visible' | 'leaving' | 'hidden';
 
+const WORDMARK = 'Write2Math';
 const MIN_SHOW_MS = 3000;
 const MAX_WAIT_MS = 6000;
-const LEAVE_MS = 300;
+const LEAVE_MS = 620;
+
+type Readiness = {
+  mounted: boolean;
+  fonts: boolean;
+  page: boolean;
+};
 
 /**
- * Brand preloader shown until the page and fonts are ready, and for at least
- * 3 seconds so the scene has time to play. It has a 6 second safety cap,
- * removes itself from the page, and skips the hold under reduced motion.
+ * Brand preloader: a drafting-paper title card. One red stroke draws the Σ,
+ * the wordmark rises letter by letter, three proof ticks track real readiness
+ * (mounted, fonts, page load), then the paper sheet lifts away while the
+ * homepage enters. Leaves at the later of 3 s and real readiness, with a 6 s
+ * safety cap. Reduced motion shows the finished card and leaves as soon as
+ * the page is ready. Without JavaScript it is hidden.
  */
 export function Preloader() {
   const [phase, setPhase] = useState<Phase>('visible');
+  const [ready, setReady] = useState<Readiness>({
+    mounted: false,
+    fonts: false,
+    page: false,
+  });
 
   useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('preloader-on');
+    setReady((state) => (state.mounted ? state : { ...state, mounted: true }));
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const minShowMs = reduced ? 0 : MIN_SHOW_MS;
+    const startedAt = performance.now();
+
     let finished = false;
+    let assetsReady = false;
     let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let minTimer: ReturnType<typeof setTimeout> | undefined;
 
     const leave = () => {
       if (finished) return;
       finished = true;
       clearTimeout(capTimer);
+      if (minTimer) clearTimeout(minTimer);
       setPhase('leaving');
-      hideTimer = setTimeout(() => setPhase('hidden'), LEAVE_MS);
+      root.classList.remove('preloader-on');
+      root.classList.add('preloader-reveal');
+      hideTimer = setTimeout(() => {
+        setPhase('hidden');
+        root.classList.remove('preloader-reveal');
+      }, LEAVE_MS);
+    };
+
+    const leaveWhenDue = () => {
+      if (finished || !assetsReady) return;
+      const remaining = minShowMs - (performance.now() - startedAt);
+      if (remaining <= 0) leave();
+      else if (!minTimer) minTimer = setTimeout(leave, remaining);
     };
 
     const capTimer = setTimeout(leave, MAX_WAIT_MS);
-    let minTimer: ReturnType<typeof setTimeout> | undefined;
-    const minShow =
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? Promise.resolve()
-        : new Promise<void>((resolve) => {
-            minTimer = setTimeout(resolve, MIN_SHOW_MS);
-          });
+
+    const fontsReady = document.fonts?.ready ?? Promise.resolve();
     const pageReady =
       document.readyState === 'complete'
         ? Promise.resolve()
         : new Promise<void>((resolve) => {
             window.addEventListener('load', () => resolve(), { once: true });
           });
-    const fontsReady = document.fonts?.ready ?? Promise.resolve();
 
-    Promise.all([pageReady, fontsReady, minShow]).then(leave, leave);
+    fontsReady.then(() => setReady((state) => ({ ...state, fonts: true })));
+    pageReady.then(() => setReady((state) => ({ ...state, page: true })));
+
+    const settle = () => {
+      assetsReady = true;
+      leaveWhenDue();
+    };
+    Promise.all([fontsReady, pageReady]).then(settle, settle);
 
     return () => {
       finished = true;
       clearTimeout(capTimer);
       if (minTimer) clearTimeout(minTimer);
       if (hideTimer) clearTimeout(hideTimer);
+      root.classList.remove('preloader-on', 'preloader-reveal');
     };
   }, []);
 
   if (phase === 'hidden') return null;
+
+  const allReady = ready.mounted && ready.fonts && ready.page;
 
   return (
     <div
@@ -63,48 +104,51 @@ export function Preloader() {
       role="status"
       aria-live="polite"
     >
-      <div className="preloader-glyphs" aria-hidden="true">
-        <span className="preloader-glyph preloader-glyph-1 font-headline">∫</span>
-        <span className="preloader-glyph preloader-glyph-2 font-headline">√</span>
-        <span className="preloader-glyph preloader-glyph-3 font-headline">π</span>
-        <span className="preloader-glyph preloader-glyph-4 font-headline">∞</span>
-        <span className="preloader-glyph preloader-glyph-5 font-headline">Σ</span>
-        <span className="preloader-glyph preloader-glyph-6 font-headline">∂</span>
-      </div>
+      <span className="preloader-crop preloader-crop-tl" aria-hidden="true" />
+      <span className="preloader-crop preloader-crop-tr" aria-hidden="true" />
+      <span className="preloader-crop preloader-crop-bl" aria-hidden="true" />
+      <span className="preloader-crop preloader-crop-br" aria-hidden="true" />
 
-      <div className="preloader-stage" aria-hidden="true">
-        <div className="preloader-card">
-          <svg className="preloader-graph" viewBox="0 0 240 150" fill="none">
-            <g className="preloader-axes">
-              <line x1="22" y1="122" x2="218" y2="122" />
-              <line x1="22" y1="138" x2="22" y2="10" />
-            </g>
+      <div className="preloader-poster" aria-hidden="true">
+        <div className="preloader-lockup">
+          <svg
+            className="preloader-sigma"
+            viewBox="0 0 64 96"
+            fill="none"
+            aria-hidden="true"
+          >
             <path
-              className="preloader-curve"
+              className="preloader-sigma-stroke"
               pathLength="1"
-              d="M 52 34 C 76 34 96 102 120 102 C 144 102 164 34 188 34"
+              d="M 50 14 H 14 L 38 48 L 14 82 H 50"
             />
           </svg>
-          <span className="preloader-scan" />
-          <span className="preloader-formula">
-            <span className="font-headline italic">
-              y = x<sup>2</sup> + 1
-            </span>
-          </span>
-        </div>
-
-        <div className="preloader-brand">
-          <span className="preloader-mark">
-            <Sigma className="h-5 w-5" />
-          </span>
-          <p className="preloader-word font-headline text-2xl font-semibold tracking-tight text-primary">
-            Write2Math
+          <p className="preloader-name font-headline">
+            {WORDMARK.split('').map((letter, index) => (
+              <span
+                key={`${letter}-${index}`}
+                className="preloader-letter"
+                style={{ '--i': index } as CSSProperties}
+              >
+                {letter}
+              </span>
+            ))}
           </p>
         </div>
 
-        <span className="preloader-line">
-          <span className="preloader-line-fill" />
-        </span>
+        <p className="preloader-caption">Handwriting to LaTeX</p>
+        <span className="preloader-rule" />
+
+        <div className="preloader-meta">
+          <span className="preloader-ticks">
+            <span className={`preloader-tick${ready.mounted ? ' is-on' : ''}`} />
+            <span className={`preloader-tick${ready.fonts ? ' is-on' : ''}`} />
+            <span className={`preloader-tick${ready.page ? ' is-on' : ''}`} />
+          </span>
+          <span className={`preloader-status${allReady ? ' is-ready' : ''}`}>
+            {allReady ? 'Ready' : 'Loading the workspace'}
+          </span>
+        </div>
       </div>
       <span className="sr-only">Loading Write2Math</span>
     </div>
