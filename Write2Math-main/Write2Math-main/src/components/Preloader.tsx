@@ -5,13 +5,14 @@ import { Sigma } from 'lucide-react';
 
 type Phase = 'visible' | 'leaving' | 'hidden';
 
-const MAX_WAIT_MS = 3000;
+const MIN_SHOW_MS = 5000;
+const MAX_WAIT_MS = 8000;
 const LEAVE_MS = 300;
 
 /**
- * Brand preloader shown until the page and fonts are ready.
- * It leaves as soon as the load event fires, with a short safety cap,
- * and removes itself from the page so it never blocks focus or input.
+ * Brand preloader shown until the page and fonts are ready, and for at least
+ * 5 seconds so the mark has time to read. It has an 8 second safety cap,
+ * removes itself from the page, and skips the hold under reduced motion.
  */
 export function Preloader() {
   const [phase, setPhase] = useState<Phase>('visible');
@@ -29,6 +30,13 @@ export function Preloader() {
     };
 
     const capTimer = setTimeout(leave, MAX_WAIT_MS);
+    let minTimer: ReturnType<typeof setTimeout> | undefined;
+    const minShow =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            minTimer = setTimeout(resolve, MIN_SHOW_MS);
+          });
     const pageReady =
       document.readyState === 'complete'
         ? Promise.resolve()
@@ -37,11 +45,12 @@ export function Preloader() {
           });
     const fontsReady = document.fonts?.ready ?? Promise.resolve();
 
-    Promise.all([pageReady, fontsReady]).then(leave, leave);
+    Promise.all([pageReady, fontsReady, minShow]).then(leave, leave);
 
     return () => {
       finished = true;
       clearTimeout(capTimer);
+      if (minTimer) clearTimeout(minTimer);
       if (hideTimer) clearTimeout(hideTimer);
     };
   }, []);

@@ -78,8 +78,9 @@ Rules:
   `AlertDialog`: clear title, one cancel, one destructive action, Escape cancels, focus is trapped
   and returned to the trigger.
 - The brand preloader (`Preloader.tsx`) shows the mark, wordmark and a thin sweep line until the page and
-  fonts finish loading. It leaves with an opacity fade, has a 3 second safety cap, removes itself from the
-  page, and shows no sweep under reduced motion. Without JavaScript it is hidden.
+  fonts finish loading and for at least 5 seconds. It leaves with an opacity fade, has an 8 second safety cap,
+  removes itself from the page, and shows no sweep under reduced motion. Under reduced motion it also leaves
+  as soon as the page is ready. Without JavaScript it is hidden.
 - Conversion shows a status panel with plain words while work runs.
 - The result pane announces changes with `aria-live="polite"`.
 
