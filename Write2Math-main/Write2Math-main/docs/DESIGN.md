@@ -77,11 +77,12 @@ Rules:
 - Confirming a destructive action (remove page, delete shared examples) uses the shared
   `AlertDialog`: clear title, one cancel, one destructive action, Escape cancels, focus is trapped
   and returned to the trigger.
-- The brand preloader (`Preloader.tsx`) shows the mark, wordmark and a progress line until the page and
-  fonts finish loading and for at least 3 seconds. The mark materialises with scale and blur (320 ms), the
-  wordmark rises 6 px 80 ms later, and the line fills over 3 seconds and fades in 140 ms late. It leaves with
-  an opacity fade, has a 6 second safety cap, and removes itself from the page. Under reduced motion all
-  entrance and fill motion is off and it leaves as soon as the page is ready. Without JavaScript it is hidden.
+- The brand preloader (`Preloader.tsx`) is a small scene on drafting paper (faint 28 px grid, radial mask,
+  warm glow). A red ink curve of `y = x² + 1` draws over 1.05 s from 150 ms, the typeset formula rises at
+  900 ms, the Σ mark and `Write2Math` wordmark materialise from 1150 ms, and a line fills over
+  the 3 second minimum hold. It leaves with an opacity fade and a 1.03 stage scale, has a 6 second safety cap,
+  and removes itself from the page. Under reduced motion the scene is a static finished frame and it leaves as
+  soon as the page is ready. Without JavaScript it is hidden.
 - Conversion shows a status panel with plain words while work runs.
 - The result pane announces changes with `aria-live="polite"`.
 

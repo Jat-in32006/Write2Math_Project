@@ -11,7 +11,7 @@ const LEAVE_MS = 300;
 
 /**
  * Brand preloader shown until the page and fonts are ready, and for at least
- * 3 seconds so the mark has time to read. It has a 6 second safety cap,
+ * 3 seconds so the scene has time to play. It has a 6 second safety cap,
  * removes itself from the page, and skips the hold under reduced motion.
  */
 export function Preloader() {
@@ -63,13 +63,33 @@ export function Preloader() {
       role="status"
       aria-live="polite"
     >
-      <div className="preloader-inner" aria-hidden="true">
-        <span className="preloader-mark">
-          <Sigma className="h-7 w-7" />
-        </span>
-        <p className="preloader-word font-headline text-2xl font-semibold tracking-tight text-primary">
-          Write2Math
-        </p>
+      <div className="preloader-stage" aria-hidden="true">
+        <div className="preloader-plot">
+          <svg className="preloader-graph" viewBox="0 0 240 160" fill="none">
+            <g className="preloader-axes">
+              <line x1="6" y1="146" x2="234" y2="146" />
+              <line x1="14" y1="154" x2="14" y2="6" />
+            </g>
+            <path
+              className="preloader-curve"
+              pathLength="1"
+              d="M 34 14 C 64 14 88 102 126 102 C 164 102 188 14 216 14"
+            />
+          </svg>
+          <span className="preloader-formula font-headline italic">
+            y = x<sup>2</sup> + 1
+          </span>
+        </div>
+
+        <div className="preloader-brand">
+          <span className="preloader-mark">
+            <Sigma className="h-6 w-6" />
+          </span>
+          <p className="preloader-word font-headline text-2xl font-semibold tracking-tight text-primary">
+            Write2Math
+          </p>
+        </div>
+
         <span className="preloader-line">
           <span className="preloader-line-fill" />
         </span>
