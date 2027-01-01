@@ -127,7 +127,7 @@ export function Write2MathClient() {
   };
 
   const loadExample = () => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220"><rect width="100%" height="100%" fill="white"/><g fill="none" stroke="#A4161A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M54 126 Q67 99 79 126 Q90 149 101 117 Q108 99 116 121"/><path d="M151 111 H193 M151 132 H193"/><path d="M226 130 Q244 84 260 122 Q268 142 283 113 Q292 95 302 124"/><path d="M319 102 Q333 89 341 101 L329 117 Q351 116 348 132 Q345 148 321 139"/><path d="M386 120 H427 M406 100 V140"/><path d="M465 104 L482 94 L482 143"/></g></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220"><rect width="100%" height="100%" fill="white"/><g fill="none" stroke="#A4161A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M58 60 L72 104 L98 104 L112 60"/><path d="M112 60 L104 112 L92 152 L76 172"/><path d="M160 96 H196 M160 128 H196"/><path d="M240 62 L286 138 M286 62 L240 138"/><path d="M296 58 L312 46 L326 58 L322 78 L298 100 L298 104 L332 104"/><path d="M386 114 H430 M408 92 V136"/><path d="M462 68 L478 52 V140"/></g></svg>`;
     markInputChanged();
     setInputMode('upload');
     const sampleImage = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -410,6 +410,13 @@ export function Write2MathClient() {
               {isPending && <LoaderCircle className="mr-2 h-4 w-4 animate-spin conversion-spinner" aria-hidden="true" />}
               {isPending ? 'Converting…' : inputMode === 'upload' ? 'Convert page to LaTeX' : 'Convert writing to LaTeX'}
             </Button>
+            <div className="min-h-[1rem] text-center text-xs text-muted-foreground" role="status">
+              {isEmptyInput && !isPending
+                ? inputMode === 'upload'
+                  ? 'Choose or drop a page image to enable Convert.'
+                  : 'Draw your equation on the canvas to enable Convert.'
+                : ''}
+            </div>
           </div>
         </Tabs>
       </section>

@@ -49,7 +49,7 @@ export default function Home() {
         <div className="workspace-intro mb-5 sm:mb-7">
           <div>
             <p className="workspace-eyebrow">Handwriting to LaTeX <span aria-hidden="true">·</span> math workspace</p>
-            <h1 className="font-headline text-[1.85rem] sm:text-[2.45rem] leading-[1.08] font-semibold tracking-tight text-foreground">
+            <h1 className="font-headline text-[clamp(1.85rem,1.25rem+1.8vw,2.6rem)] leading-[1.08] font-semibold tracking-tight text-foreground">
               Convert handwritten math to LaTeX.
             </h1>
             <p className="mt-2 max-w-[66ch] text-sm sm:text-base text-muted-foreground">
@@ -128,10 +128,10 @@ export default function Home() {
             </div>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <a className="text-muted-foreground transition-colors hover:text-primary" href="#guide-heading">
+            <a className="inline-flex min-h-[44px] items-center text-muted-foreground transition-colors hover:text-primary" href="#guide-heading">
               How it works
             </a>
-            <a className="text-muted-foreground transition-colors hover:text-primary" href="#top">
+            <a className="inline-flex min-h-[44px] items-center text-muted-foreground transition-colors hover:text-primary" href="#top">
               Back to top <span aria-hidden="true">↑</span>
             </a>
           </nav>

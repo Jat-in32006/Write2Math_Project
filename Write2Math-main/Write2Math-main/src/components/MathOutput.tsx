@@ -271,7 +271,12 @@ export function MathOutput({ output, imageData, onClarificationSelect }: MathOut
             {editedLatex ? (
               <MathJaxWrapper latex={editedLatex} display scale={previewScale} />
             ) : (
-              <p className="text-center text-sm text-muted-foreground">Your converted equation will appear here</p>
+              <div className="max-w-xs text-center">
+                <p className="text-base font-medium text-foreground">Your typeset result will appear here</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Draw or upload handwriting, then choose Convert. If a symbol is wrong, edit the LaTeX source below.
+                </p>
+              </div>
             )}
           </div>
         )}

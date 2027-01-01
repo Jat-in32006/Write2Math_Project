@@ -348,7 +348,7 @@ export const DrawingCanvas = forwardRef<DrawingCanvasRef, DrawingCanvasProps>(({
         {isEmpty && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none px-4 text-center">
             <div className="canvas-empty-prompt flex flex-col items-center gap-2 text-foreground">
-              <span className="text-sm font-semibold">Write an equation here, like x² + 3x = 0</span>
+              <span className="text-sm font-semibold">Write an equation here, like y = x² + 1</span>
               <button
                 type="button"
                 className="canvas-sample-link pointer-events-auto text-sm font-semibold text-primary underline underline-offset-4"
