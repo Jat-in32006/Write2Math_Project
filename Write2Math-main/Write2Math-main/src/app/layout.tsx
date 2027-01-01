@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { Preloader } from "@/components/Preloader";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://write2math.vercel.app'),
@@ -78,6 +79,10 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="font-body antialiased">
+        <noscript>
+          <style>{`.preloader { display: none; }`}</style>
+        </noscript>
+        <Preloader />
         {children}
         <Toaster />
         <Script
