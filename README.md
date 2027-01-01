@@ -15,8 +15,9 @@ Both images come from the live site.
 
 ### Sample conversion
 
-The live app after converting the built-in sample drawing. The source box shows what the recognizer returned.
-Check each line and correct any wrong symbols in the editor before you copy.
+The live app after converting the built-in sample, `y = x² + 1`. The preview shows the typeset result
+and the source box shows the LaTeX that the recognizer returned. Check each line and correct any wrong
+symbols in the editor before you copy.
 
 ![Write2Math sample recognition result](docs/screenshots/sample-result.png)
 
