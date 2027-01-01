@@ -1231,7 +1231,8 @@
   z-index: 90;
   display: grid;
   place-items: center;
-  background: hsl(var(--background));
+  background-color: hsl(var(--background));
+  background-image: radial-gradient(ellipse at 50% 44%, rgb(164 22 26 / 7%), transparent 62%);
   transition: opacity var(--dur-overlay) var(--ease-out), visibility 0s linear var(--dur-overlay);
 }
 
@@ -1246,7 +1247,6 @@
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
-  animation: preloader-in 260ms var(--ease-out) both;
 }
 
 .preloader-mark {
@@ -1258,9 +1258,13 @@
   background: var(--palette-mahogany-red);
   color: #ffffff;
   box-shadow: 0 6px 18px rgb(164 22 26 / 22%);
+  animation: preloader-mark-in 320ms var(--ease-out) both;
 }
 
-.preloader-word { margin: 0; }
+.preloader-word {
+  margin: 0;
+  animation: preloader-word-in 300ms var(--ease-out) 80ms both;
+}
 
 .preloader-line {
   position: relative;
@@ -1269,30 +1273,44 @@
   overflow: hidden;
   border-radius: 999px;
   background: var(--palette-dust-grey);
+  animation: preloader-line-in 240ms var(--ease-out) 140ms both;
 }
 
 .preloader-line-fill {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 35%;
+  inset: 0;
   border-radius: 999px;
   background: var(--palette-mahogany-red);
-  animation: preloader-sweep 1.2s linear infinite;
+  transform-origin: left center;
+  animation: preloader-fill 3000ms linear both;
 }
 
-@keyframes preloader-in {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes preloader-mark-in {
+  from { opacity: 0; transform: scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 
-@keyframes preloader-sweep {
-  0% { transform: translateX(-110%); }
-  100% { transform: translateX(300%); }
+@keyframes preloader-word-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes preloader-line-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes preloader-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preloader-inner { animation: none; }
-  .preloader-line-fill { width: 100%; transform: none; animation: none; }
+  .preloader-mark,
+  .preloader-word,
+  .preloader-line,
+  .preloader-line-fill { animation: none; }
+  .preloader-line-fill { transform: none; }
 }
 
 @media (max-width: 520px) {

@@ -5,13 +5,13 @@ import { Sigma } from 'lucide-react';
 
 type Phase = 'visible' | 'leaving' | 'hidden';
 
-const MIN_SHOW_MS = 5000;
-const MAX_WAIT_MS = 8000;
+const MIN_SHOW_MS = 3000;
+const MAX_WAIT_MS = 6000;
 const LEAVE_MS = 300;
 
 /**
  * Brand preloader shown until the page and fonts are ready, and for at least
- * 5 seconds so the mark has time to read. It has an 8 second safety cap,
+ * 3 seconds so the mark has time to read. It has a 6 second safety cap,
  * removes itself from the page, and skips the hold under reduced motion.
  */
 export function Preloader() {
