@@ -45,14 +45,12 @@ const selfCorrectionFlow = ai.defineFlow(
           text: `You are an AI assistant that converts images of handwritten math into LaTeX.
 
 Follow these steps:
-1.  Analyze the image and generate the most likely LaTeX expression.
-2.  **Self-Correction Step:** Review your own generated LaTeX. Are there any ambiguous characters (like a 't' looking like a '+', or a '1' looking like an 'l')? Is the syntax valid?
-3.  **Decision:**
-    *   If you are highly confident and the expression is clear, set "clarificationNeeded" to false.
-    *   If you are not confident, set "clarificationNeeded" to true and provide alternative interpretations for the ambiguous parts in the "possibleClarifications" array. For example, if you are unsure if a symbol is a '+' or a 't', provide both versions of the expression.
+1. Analyze the image and generate the most likely LaTeX expression.
+2. Review the LaTeX for ambiguous characters and valid syntax.
+3. If highly confident, set "clarificationNeeded" to false. If uncertain, set it to true and provide alternative interpretations in "possibleClarifications".
 
 Your final output must be a single JSON object that conforms to this exact schema, without any extra text or markdown formatting:
-${JSON.stringify(CorrectMathExpressionOutputSchema.jsonSchema, null, 2)}
+${JSON.stringify((CorrectMathExpressionOutputSchema as any).jsonSchema, null, 2)}
 `,
         },
         {media: {url: input.photoDataUri}},

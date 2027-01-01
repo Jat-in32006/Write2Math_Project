@@ -39,6 +39,8 @@ next-env.d.ts
 
 .genkit/*
 .env*
+.learning-admin-token
+.learning-cron-secret
 
 # firebase
 firebase-debug.log

@@ -8,11 +8,23 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: {
+        DEFAULT: '1rem',
+        sm: '1.5rem',
+      },
+      screens: {
+        '2xl': '1200px',
+      },
+    },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
-        code: ['monospace'],
+        body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        headline: ['"STIX Two Text"', 'Georgia', 'serif'],
+        math: ['"STIX Two Text"', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        code: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
