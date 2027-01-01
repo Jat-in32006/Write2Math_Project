@@ -77,12 +77,13 @@ Rules:
 - Confirming a destructive action (remove page, delete shared examples) uses the shared
   `AlertDialog`: clear title, one cancel, one destructive action, Escape cancels, focus is trapped
   and returned to the trigger.
-- The brand preloader (`Preloader.tsx`) is a small scene on drafting paper (faint 28 px grid, radial mask,
-  warm glow). A red ink curve of `y = x² + 1` draws over 1.05 s from 150 ms, the typeset formula rises at
-  900 ms, the Σ mark and `Write2Math` wordmark materialise from 1150 ms, and a line fills over
-  the 3 second minimum hold. It leaves with an opacity fade and a 1.03 stage scale, has a 6 second safety cap,
-  and removes itself from the page. Under reduced motion the scene is a static finished frame and it leaves as
-  soon as the page is ready. Without JavaScript it is hidden.
+- The brand preloader (`Preloader.tsx`) is a tiny demo of the product on drafting paper (faint 28 px grid,
+  radial mask, warm glow, six pale STIX math symbols). A small white drawing canvas fades in, a red ink curve
+  of `y = x² + 1` draws in it over 0.95 s from 220 ms, a red scan bar sweeps across from 1200 ms and the ink
+  fades out, the typeset formula appears in its place at 1460 ms, the Σ mark and `Write2Math` wordmark enter
+  from 1560 ms, and a line fills over the 3 second minimum hold. It leaves with an opacity fade and a 1.03
+  stage scale, has a 6 second safety cap, and removes itself from the page. Under reduced motion the card
+  shows the finished typeset formula and it leaves as soon as the page is ready. Without JavaScript it is hidden.
 - Conversion shows a status panel with plain words while work runs.
 - The result pane announces changes with `aria-live="polite"`.
 

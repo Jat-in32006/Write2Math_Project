@@ -63,27 +63,39 @@ export function Preloader() {
       role="status"
       aria-live="polite"
     >
+      <div className="preloader-glyphs" aria-hidden="true">
+        <span className="preloader-glyph preloader-glyph-1 font-headline">∫</span>
+        <span className="preloader-glyph preloader-glyph-2 font-headline">√</span>
+        <span className="preloader-glyph preloader-glyph-3 font-headline">π</span>
+        <span className="preloader-glyph preloader-glyph-4 font-headline">∞</span>
+        <span className="preloader-glyph preloader-glyph-5 font-headline">Σ</span>
+        <span className="preloader-glyph preloader-glyph-6 font-headline">∂</span>
+      </div>
+
       <div className="preloader-stage" aria-hidden="true">
-        <div className="preloader-plot">
-          <svg className="preloader-graph" viewBox="0 0 240 160" fill="none">
+        <div className="preloader-card">
+          <svg className="preloader-graph" viewBox="0 0 240 150" fill="none">
             <g className="preloader-axes">
-              <line x1="6" y1="146" x2="234" y2="146" />
-              <line x1="14" y1="154" x2="14" y2="6" />
+              <line x1="22" y1="122" x2="218" y2="122" />
+              <line x1="22" y1="138" x2="22" y2="10" />
             </g>
             <path
               className="preloader-curve"
               pathLength="1"
-              d="M 34 14 C 64 14 88 102 126 102 C 164 102 188 14 216 14"
+              d="M 52 34 C 76 34 96 102 120 102 C 144 102 164 34 188 34"
             />
           </svg>
-          <span className="preloader-formula font-headline italic">
-            y = x<sup>2</sup> + 1
+          <span className="preloader-scan" />
+          <span className="preloader-formula">
+            <span className="font-headline italic">
+              y = x<sup>2</sup> + 1
+            </span>
           </span>
         </div>
 
         <div className="preloader-brand">
           <span className="preloader-mark">
-            <Sigma className="h-6 w-6" />
+            <Sigma className="h-5 w-5" />
           </span>
           <p className="preloader-word font-headline text-2xl font-semibold tracking-tight text-primary">
             Write2Math
