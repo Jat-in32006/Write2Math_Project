@@ -1,0 +1,1500 @@
+{
+  "model": "write2math-stage7",
+  "dataset": "MathWriting-human test sample, 240",
+  "exact": 225,
+  "total": 240,
+  "accuracy": 0.9375,
+  "validation_history": [
+    {
+      "stage": 1,
+      "stage_name": "baseline",
+      "val_accuracy": 0.95,
+      "latest_val_accuracy": 0.945,
+      "improved": false,
+      "selected_stage": 0
+    },
+    {
+      "stage": 2,
+      "stage_name": "architecture_hyperparameter",
+      "val_accuracy": 0.95,
+      "latest_val_accuracy": 0.95,
+      "improved": false,
+      "selected_stage": 0
+    },
+    {
+      "stage": 3,
+      "stage_name": "augmentation_synthetic",
+      "val_accuracy": 0.95,
+      "latest_val_accuracy": 0.945,
+      "improved": false,
+      "selected_stage": 0
+    },
+    {
+      "stage": 4,
+      "stage_name": "difficult_symbols",
+      "val_accuracy": 0.955,
+      "latest_val_accuracy": 0.955,
+      "improved": true,
+      "selected_stage": 4
+    },
+    {
+      "stage": 5,
+      "stage_name": "advanced_finetune",
+      "val_accuracy": 0.955,
+      "latest_val_accuracy": 0.95,
+      "improved": false,
+      "selected_stage": 4
+    },
+    {
+      "stage": 6,
+      "stage_name": "hard_example_mining",
+      "val_accuracy": 0.955,
+      "latest_val_accuracy": 0.955,
+      "improved": false,
+      "selected_stage": 4
+    }
+  ],
+  "selected_stage": 4,
+  "results": [
+    {
+      "sample_id": "76ae6f5772895616",
+      "reference": "\\underline{\\underline{A_{\\epsilon}}}^{T}=\\underline{\\underline{A_{\\sigma}}}^{-1}",
+      "prediction": "\\underline{\\underline{A_{\\epsilon}}}^{T}=\\underline{\\underline{A_{\\sigma}}}^{-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "b53c899711ae46c4",
+      "reference": "W^{k,p}\\subseteq W^{m,q}",
+      "prediction": "W^{k,p}\\subseteq W^{m,q}",
+      "exact": true
+    },
+    {
+      "sample_id": "ac89b79f0dfd659d",
+      "reference": "[\\begin{matrix}1&0&-\\overline{c}_{D}^{T}&z_{B}\\\\ 0&I&D&b\\end{matrix}]",
+      "prediction": "[\\begin{matrix}1&0&-\\overline{c}_{D}^{T}&z_{B}\\\\ 0&I&D&b\\end{matrix}]",
+      "exact": true
+    },
+    {
+      "sample_id": "4f37d6a6c2e8b494",
+      "reference": "b_{j}=\\int fv_{j}dx",
+      "prediction": "b_{j}=\\int fv_{j}dx",
+      "exact": true
+    },
+    {
+      "sample_id": "ee78d704aceaa65b",
+      "reference": "\\frac{3}{14}=0.2\\overline{142857}",
+      "prediction": "\\frac{3}{14}=0.2\\overline{142857}",
+      "exact": true
+    },
+    {
+      "sample_id": "ae12797d2903e5b1",
+      "reference": "2\\pi^{2}k\\delta(x)\\delta(y)\\hat{z}",
+      "prediction": "2\\pi^{2}k\\delta(x)\\delta(y)\\hat{z}",
+      "exact": true
+    },
+    {
+      "sample_id": "bd6cec0ebb369591",
+      "reference": "(t^{2},t^{3})A",
+      "prediction": "(t^{2},t^{3})A",
+      "exact": true
+    },
+    {
+      "sample_id": "3bd97bd3c2a966b2",
+      "reference": "P_{t,t^{\\prime}}(x|x^{\\prime})",
+      "prediction": "p_{t,t^{\\prime}}(x|x^{\\prime})",
+      "exact": false
+    },
+    {
+      "sample_id": "e1cabeb8303a88bb",
+      "reference": "\\Phi(h)=\\int_{0}^{h}gdz",
+      "prediction": "\\Phi(h)=\\int_{0}^{h}gdz",
+      "exact": true
+    },
+    {
+      "sample_id": "73885065247201f8",
+      "reference": "t_{ik}=\\sum_{j}c_{ij}c_{jk}",
+      "prediction": "t_{ik}=\\sum_{j}c_{ij}c_{jk}",
+      "exact": true
+    },
+    {
+      "sample_id": "1b11a68006c7abc6",
+      "reference": "0=[\\tilde{L}]_{\\times}X",
+      "prediction": "0=[\\tilde{L}]_{\\times}X",
+      "exact": true
+    },
+    {
+      "sample_id": "69be8b97c5c71b33",
+      "reference": "\\dot{\\rho}_{m}+3H\\rho_{m}=0",
+      "prediction": "\\dot{\\rho}_{m}+3H\\rho_{m}=0",
+      "exact": true
+    },
+    {
+      "sample_id": "798ab2e89068035c",
+      "reference": "\\hat{A}_{1}=x[0]",
+      "prediction": "\\hat{A}_{1}=x[0]",
+      "exact": true
+    },
+    {
+      "sample_id": "f6e5f8d0518642f7",
+      "reference": "\\int_{E}f_{n}d\\mu\\rightarrow\\int_{E}fd\\mu",
+      "prediction": "\\int_{X}f_{n}d\\mu\\rightarrow\\int_{E}fd\\mu",
+      "exact": false
+    },
+    {
+      "sample_id": "feb2817987c10bb8",
+      "reference": "H_{0}(B^{1})=Z",
+      "prediction": "H_{0}(B^{1})=Z",
+      "exact": true
+    },
+    {
+      "sample_id": "50e280ad7593b59d",
+      "reference": "h_{lm}^{(1)}(kr)",
+      "prediction": "h_{lm}^{(1)}(kr)",
+      "exact": true
+    },
+    {
+      "sample_id": "3489f86c0ce19f01",
+      "reference": "\\{a^{n}b^{n}|n\\ge1\\}",
+      "prediction": "\\{a^{n}b^{n}|n\\ge1\\}",
+      "exact": true
+    },
+    {
+      "sample_id": "d22a1376a74bde7b",
+      "reference": "dw_{i}=\\frac{d\\Gamma}{4\\pi r}(6)",
+      "prediction": "dw_{i}=\\frac{dr}{4\\pi r}(6)",
+      "exact": false
+    },
+    {
+      "sample_id": "804a18492fd22c3b",
+      "reference": "V_{2}=\\sum_{i=1}^{N}w_{i}^{2}",
+      "prediction": "V_{2}=\\sum_{i=1}^{N}w_{i}^{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "c13311b9cd70b12f",
+      "reference": "Q(a)v=(v\\cdot a)a",
+      "prediction": "Q(a)v=(v\\cdot a)a",
+      "exact": true
+    },
+    {
+      "sample_id": "5d53e0f3c9e7222f",
+      "reference": "0.5=E[X_{1}]",
+      "prediction": "0.5=E[X_{1}]",
+      "exact": true
+    },
+    {
+      "sample_id": "3f1949b39a0ae788",
+      "reference": "(\\frac{R}{M})^{j}P_{j}",
+      "prediction": "(\\frac{R}{M})^{j}P_{j}",
+      "exact": true
+    },
+    {
+      "sample_id": "b96648dd1688a8fb",
+      "reference": "\\rho_{T-1}^{com}:=\\rho_{T-1}",
+      "prediction": "\\rho_{T-1}^{com}:=\\rho_{T-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "c43e357dde25f0aa",
+      "reference": "Q_{V}(\\vec{R}_{N},N|\\vec{R}_{0}.0)",
+      "prediction": "Q_{V}(\\vec{R}_{N},N|\\vec{R}_{0}.0)",
+      "exact": true
+    },
+    {
+      "sample_id": "dac43f233b70ede3",
+      "reference": "\\prod_{n=1}^{\\infty}(1-\\frac{p}{p^{3}-1})",
+      "prediction": "\\prod_{n=1}^{\\infty}(1-\\frac{p}{p^{3}-1})",
+      "exact": true
+    },
+    {
+      "sample_id": "565328efd374e89f",
+      "reference": "\\Delta_{r}G=(\\frac{\\partial G}{\\partial\\xi})_{p,T}",
+      "prediction": "\\Delta_{r}G=(\\frac{\\partial G}{\\partial\\xi})_{PT}",
+      "exact": false
+    },
+    {
+      "sample_id": "c6f7b8952be2ddc9",
+      "reference": "\\xi=\\frac{a^{2}\\omega_{0}^{2}}{2c}x",
+      "prediction": "\\xi=\\frac{a^{2}\\omega_{0}^{2}}{2c}x",
+      "exact": true
+    },
+    {
+      "sample_id": "202d618b2b6a07fe",
+      "reference": "\\beta_{(s)3}<0",
+      "prediction": "\\beta_{(s)3}<0",
+      "exact": true
+    },
+    {
+      "sample_id": "6f40efdc44cb5e53",
+      "reference": "R=\\frac{a}{\\sqrt{3}}",
+      "prediction": "R=\\frac{a}{\\sqrt{3}}",
+      "exact": true
+    },
+    {
+      "sample_id": "f809f5623f425e78",
+      "reference": "T_{j_{1}...j_{q}}^{i_{1}...i_{p}}[f]",
+      "prediction": "T_{j_{1}...j_{q}}^{i_{1}...i_{p}}[f]",
+      "exact": true
+    },
+    {
+      "sample_id": "d985289a65d0504b",
+      "reference": "f(x)<f(y)",
+      "prediction": "f(x)<f(y)",
+      "exact": true
+    },
+    {
+      "sample_id": "2c81192726c758df",
+      "reference": "\\vec{\\beta}\\cdot\\dot{\\vec{\\beta}}=0",
+      "prediction": "\\vec{\\beta}\\cdot\\dot{\\vec{\\beta}}=0",
+      "exact": true
+    },
+    {
+      "sample_id": "3065cb0f804a2563",
+      "reference": "p(x)=x^{3}+2x-3",
+      "prediction": "p(x)=x^{3}+2x-3",
+      "exact": true
+    },
+    {
+      "sample_id": "42cc7a0d6c117f45",
+      "reference": "r=2M+\\rho^{2}/8M",
+      "prediction": "r=2M+\\rho^{2}/8M",
+      "exact": true
+    },
+    {
+      "sample_id": "d80fc0b526631ac4",
+      "reference": "\\frac{\\partial f}{\\partial x^{\\alpha}}dx^{\\alpha}=0",
+      "prediction": "\\frac{\\partial f}{\\partial x^{\\alpha}}dx^{\\alpha}=0",
+      "exact": true
+    },
+    {
+      "sample_id": "34b722cd33826ef5",
+      "reference": "D=(d.d.2d)^{\\frac{1}{3}}",
+      "prediction": "D=(d.d.2d)^{\\frac{1}{3}}",
+      "exact": true
+    },
+    {
+      "sample_id": "825dbb9d02221675",
+      "reference": "f(n)\\in\\tilde{O}(g(n))",
+      "prediction": "f(n)\\in\\tilde{O}(g(n))",
+      "exact": true
+    },
+    {
+      "sample_id": "49423329af6ab62a",
+      "reference": "e^{-ax}x^{ax}",
+      "prediction": "e^{-ax}x^{ax}",
+      "exact": true
+    },
+    {
+      "sample_id": "f48def9951b9fb66",
+      "reference": "\\partial_{\\overline{z}}(E*f)=f.",
+      "prediction": "\\partial_{\\overline{z}}(E*f)=f",
+      "exact": false
+    },
+    {
+      "sample_id": "abdb7530336a4c66",
+      "reference": "p=\\frac{NK}{2(\\begin{matrix}N\\\\ 2\\end{matrix})}",
+      "prediction": "p=\\frac{NK}{2(\\begin{matrix}N\\\\ 2\\end{matrix})}",
+      "exact": true
+    },
+    {
+      "sample_id": "9e2f505f4115224e",
+      "reference": "h([[e]]_{s})=[[e^{\\prime}]]_{s}",
+      "prediction": "h([[e]]_{s})=[[e^{\\prime}]]_{s}",
+      "exact": true
+    },
+    {
+      "sample_id": "cef32fed945d95c9",
+      "reference": "\\frac{T}{T_{i}}=\\sqrt{\\frac{M_{i}}{m_{e}}}",
+      "prediction": "\\frac{T}{T_{i}}=\\sqrt{\\frac{M_{i}}{m_{e}}}",
+      "exact": true
+    },
+    {
+      "sample_id": "ca8c75171f780705",
+      "reference": "\\sum_{k=0}^{m}(\\begin{matrix}m\\\\ k\\end{matrix})(\\begin{matrix}n\\\\ r+k\\end{matrix})",
+      "prediction": "\\sum_{k=0}^{m}(\\begin{matrix}m\\\\ k\\end{matrix})(\\begin{matrix}n\\\\ r+k\\end{matrix})",
+      "exact": true
+    },
+    {
+      "sample_id": "46261ef392aed8bc",
+      "reference": "(\\frac{a}{p_{1}})=(\\frac{a}{p_{1}})=-1",
+      "prediction": "(\\frac{a}{p_{1}})=(\\frac{a}{p_{1}})=-1",
+      "exact": true
+    },
+    {
+      "sample_id": "d85805b3ee306175",
+      "reference": "E=E_{B}(1-\\frac{d}{D})",
+      "prediction": "E=E_{B}(1-\\frac{d}{D})",
+      "exact": true
+    },
+    {
+      "sample_id": "a924e75b3e1e7a81",
+      "reference": "(A|\\psi\\rangle)^{*}|\\psi\\rangle",
+      "prediction": "(A|\\psi\\rangle)^{*}|\\psi\\rangle",
+      "exact": true
+    },
+    {
+      "sample_id": "0e3896999d7d83a1",
+      "reference": "\\sum_{i=a+1}^{b}\\frac{1}{i}",
+      "prediction": "\\sum_{i=a+1}^{b}\\frac{1}{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "0325d90612c71772",
+      "reference": "\\hat{\\Sigma}_{j,/j}",
+      "prediction": "\\hat{\\Sigma}_{j,/j}",
+      "exact": true
+    },
+    {
+      "sample_id": "3ecec3155ada2a51",
+      "reference": "\\gamma_{||}|A|^{2}L",
+      "prediction": "\\gamma_{||}|A|^{2}L",
+      "exact": true
+    },
+    {
+      "sample_id": "75921489a9442c9e",
+      "reference": "2^{2^{\\cdot^{\\cdot^{\\cdot^{n}}}}}",
+      "prediction": "2^{2^{\\cdot^{\\cdot^{\\cdot^{n}}}}}",
+      "exact": true
+    },
+    {
+      "sample_id": "f0d6fe0107bd030b",
+      "reference": "(t^{2},t^{3})A",
+      "prediction": "(t^{2},t^{3})A",
+      "exact": true
+    },
+    {
+      "sample_id": "009d124a50399bba",
+      "reference": "J_{i}=\\sum_{j}L_{ij}\\frac{\\partial F_{j}}{\\partial x_{j}}",
+      "prediction": "J_{i}=\\sum_{j}L_{ij}\\frac{\\partial F_{j}}{\\partial x_{i}}",
+      "exact": false
+    },
+    {
+      "sample_id": "84c3dff760a86aad",
+      "reference": "\\phi^{\\prime}=(1-G)*\\phi",
+      "prediction": "\\phi^{\\prime}=(1-G)*\\phi",
+      "exact": true
+    },
+    {
+      "sample_id": "8067a4091fcf1fbd",
+      "reference": "K(x,x_{i})=x_{i}^{T}x",
+      "prediction": "K(x,x_{i})=x_{i}^{T}x",
+      "exact": true
+    },
+    {
+      "sample_id": "1054c0b283aa2695",
+      "reference": "k[X]=\\bigoplus_{\\lambda}k[X]_{(\\lambda)}",
+      "prediction": "k[X]=\\bigoplus_{\\lambda}k[X]_{(\\lambda)}",
+      "exact": true
+    },
+    {
+      "sample_id": "3f15fe9caabdff73",
+      "reference": "1-\\delta+o(1)",
+      "prediction": "1-\\delta+o(1)",
+      "exact": true
+    },
+    {
+      "sample_id": "97816e187258528a",
+      "reference": "Bm=\\frac{\\tau_{y}L}{\\mu V}",
+      "prediction": "Bm=\\frac{\\tau_{y}L}{\\mu V}",
+      "exact": true
+    },
+    {
+      "sample_id": "f4beae8cfb5a96fe",
+      "reference": "\\frac{1}{x(x-1)(x-2)}",
+      "prediction": "\\frac{1}{x(x-1)(x-2)}",
+      "exact": true
+    },
+    {
+      "sample_id": "a31e1bc3d3872a5a",
+      "reference": "P(f",
+      "prediction": "P(f",
+      "exact": true
+    },
+    {
+      "sample_id": "56ace379e863b1fd",
+      "reference": "c_{1},c_{2},...\\in k",
+      "prediction": "c_{1},c_{2},...\\in k",
+      "exact": true
+    },
+    {
+      "sample_id": "ce63963f5f871a4c",
+      "reference": "S_{n}/\\sqrt{nloglogn}",
+      "prediction": "S_{n}/\\sqrt{nloglogn}",
+      "exact": true
+    },
+    {
+      "sample_id": "f92d494a227b8ceb",
+      "reference": "(s,t,f(s,t))",
+      "prediction": "(s,t,f(s,t))",
+      "exact": true
+    },
+    {
+      "sample_id": "d52efcc6034bffcb",
+      "reference": "Dx-\\frac{1}{2}x=\\frac{1}{2}e^{t}",
+      "prediction": "Dx-\\frac{1}{2}x=\\frac{1}{2}e^{t}",
+      "exact": true
+    },
+    {
+      "sample_id": "bd81ee012d836490",
+      "reference": "J_{9-p}",
+      "prediction": "J_{9-p}",
+      "exact": true
+    },
+    {
+      "sample_id": "27e94939161aafb4",
+      "reference": "\\lfloor b_{i}x\\rfloor-b_{i}x",
+      "prediction": "[b,x]-b,x",
+      "exact": false
+    },
+    {
+      "sample_id": "80f70df7afa5572e",
+      "reference": "\\psi_{0}\\rightarrow\\psi_{1}...\\psi_{m}",
+      "prediction": "\\psi_{0}\\rightarrow\\psi_{1}...\\psi_{m}",
+      "exact": true
+    },
+    {
+      "sample_id": "4b4356bc9f512e0b",
+      "reference": "\\{F_{i};i\\in I\\}",
+      "prediction": "\\{F_{i};i\\in I\\}",
+      "exact": true
+    },
+    {
+      "sample_id": "4d6b1cd993ac7ee5",
+      "reference": "Q\\otimes_{Z}G=0",
+      "prediction": "Q\\otimes_{Z}G=0",
+      "exact": true
+    },
+    {
+      "sample_id": "151e919c88e5208f",
+      "reference": "K(\\epsilon^{\\frac{1}{W}})/k",
+      "prediction": "K(\\epsilon^{\\frac{1}{W}})/k",
+      "exact": true
+    },
+    {
+      "sample_id": "35acb9ffb91a2b7c",
+      "reference": "V=f(t)=V_{0}e^{-\\frac{t}{\\tau}}",
+      "prediction": "V=f(t)=V_{0}e^{-\\frac{t}{\\tau}}",
+      "exact": true
+    },
+    {
+      "sample_id": "94a6855a63095848",
+      "reference": "\\{C(a,b),c,d,e\\}",
+      "prediction": "\\{((a,b),c,d,e\\}",
+      "exact": false
+    },
+    {
+      "sample_id": "2a19c336441f025b",
+      "reference": "f_{N}-g\\in a\\backslash b_{N}",
+      "prediction": "f_{N}-g\\in a\\backslash b_{N}",
+      "exact": true
+    },
+    {
+      "sample_id": "4eae0db019d8bd34",
+      "reference": "V\\oplus g_{0}\\oplus V^{*}",
+      "prediction": "V\\oplus g_{0}\\oplus V^{*}",
+      "exact": true
+    },
+    {
+      "sample_id": "40b000ae7990e38e",
+      "reference": "r_{i}=y_{i}-\\sum_{j=1}^{n}X_{ij}\\beta_{j}",
+      "prediction": "r_{i}=y_{i}-\\sum_{j=1}^{n}X_{ij}\\beta_{j}",
+      "exact": true
+    },
+    {
+      "sample_id": "41e756b74c206052",
+      "reference": "2^{log^{*}n}",
+      "prediction": "2^{log^{*}n}",
+      "exact": true
+    },
+    {
+      "sample_id": "b2db6c201aa5e158",
+      "reference": "\\dot{x}_{k}=h_{k}+g_{kl}\\xi_{l}",
+      "prediction": "\\dot{x}_{k}=h_{k}+g_{kl}\\xi_{l}",
+      "exact": true
+    },
+    {
+      "sample_id": "3fa7dac2239ab842",
+      "reference": "1+ln\\frac{\\sigma}{\\sqrt{2}}+\\frac{\\gamma_{E}}{2}",
+      "prediction": "1+ln\\frac{\\sigma}{\\sqrt{2}}+\\frac{\\gamma_{E}}{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "39114b411229b2c1",
+      "reference": "\\psi=[1,-1]",
+      "prediction": "\\psi=[1,-1]",
+      "exact": true
+    },
+    {
+      "sample_id": "91bede94294f3cd0",
+      "reference": "T",
+      "prediction": "\\overline{T}",
+      "exact": false
+    },
+    {
+      "sample_id": "fa58f6ed528daeea",
+      "reference": "\\hat{g}=\\frac{k}{T^{2}}",
+      "prediction": "\\hat{g}=\\frac{k}{T^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "95ebf2af2698e103",
+      "reference": "(\\frac{mol}{m^{2}\\cdot s})",
+      "prediction": "(\\frac{mol}{m^{2}\\cdot s})",
+      "exact": true
+    },
+    {
+      "sample_id": "d5eea43b72d41b09",
+      "reference": "Z_{0}=\\sqrt{{R_{0}}^{2}+{X_{0}}^{2}}",
+      "prediction": "Z_{0}=\\sqrt{{R_{0}}^{2}+{X_{0}}^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "ab8086e11dae06f3",
+      "reference": "\\sum_{n=1}^{\\infty}|a_{n}e^{-\\lambda_{n}s}|",
+      "prediction": "\\sum_{n=1}^{\\infty}|a_{n}e^{-\\lambda_{n}s}|",
+      "exact": true
+    },
+    {
+      "sample_id": "0c71f0a447899d7d",
+      "reference": "\\eta_{+-}\\ne\\eta_{00}",
+      "prediction": "\\eta_{+-}\\ne\\eta_{00}",
+      "exact": true
+    },
+    {
+      "sample_id": "5a81cc78ec59ecb7",
+      "reference": "\\frac{T}{T_{i}}=\\sqrt{\\frac{M_{i}}{m_{e}}}",
+      "prediction": "\\frac{T}{T_{i}}=\\sqrt{\\frac{M_{i}}{m_{e}}}",
+      "exact": true
+    },
+    {
+      "sample_id": "6746a02014deb857",
+      "reference": "r=D_{K}[F(K,L)]",
+      "prediction": "r=D_{K}[F(K,L)]",
+      "exact": true
+    },
+    {
+      "sample_id": "01a2f3186b7e33e1",
+      "reference": "(2n,n,\\lambda,1)",
+      "prediction": "(2n,n,\\lambda,1)",
+      "exact": true
+    },
+    {
+      "sample_id": "fab4538f41ba637c",
+      "reference": "N=N_{\\hat{B}}+N_{\\hat{a}}",
+      "prediction": "N=N_{\\hat{B}}+N_{\\hat{a}}",
+      "exact": true
+    },
+    {
+      "sample_id": "df2a9e7dcc6e3e02",
+      "reference": "a_{1}/b_{2},...,a_{n}/b_{n}",
+      "prediction": "a_{1}/b_{2},...,a_{n}/b_{n}",
+      "exact": true
+    },
+    {
+      "sample_id": "76793219e2739d89",
+      "reference": "H_{A}:\\rho<\\rho_{0}",
+      "prediction": "H_{A}:\\rho<\\rho_{0}",
+      "exact": true
+    },
+    {
+      "sample_id": "605d4f66ac4124fc",
+      "reference": "\\Delta U_{system}=Q",
+      "prediction": "\\Delta U_{system}=Q",
+      "exact": true
+    },
+    {
+      "sample_id": "e6d1c68d95484995",
+      "reference": "u(x,0)=x^{2}(\\pi-x)",
+      "prediction": "u(x,0)=x^{2}(\\pi-x)",
+      "exact": true
+    },
+    {
+      "sample_id": "9d1a8df611db65b5",
+      "reference": "y^{\\prime},y\\in S(a,b)",
+      "prediction": "y^{\\prime},y\\in S(a,b)",
+      "exact": true
+    },
+    {
+      "sample_id": "c0e11ab0df84a1be",
+      "reference": "T_{n}^{p}I(x)=-x+n",
+      "prediction": "T_{n}^{p}I(x)=-x+n",
+      "exact": true
+    },
+    {
+      "sample_id": "191613a6c3436bc2",
+      "reference": "0,1,3,7,15,...",
+      "prediction": "0,1,3,7,15,...",
+      "exact": true
+    },
+    {
+      "sample_id": "895688f37a928de8",
+      "reference": "FF^{\\dagger}=F^{\\dagger}F=I",
+      "prediction": "FF^{\\dagger}=F^{\\dagger}F=I",
+      "exact": true
+    },
+    {
+      "sample_id": "c1f89aebe4903904",
+      "reference": ">T_{b}",
+      "prediction": ">T_{b}",
+      "exact": true
+    },
+    {
+      "sample_id": "6da600c1fd91d69f",
+      "reference": "\\mu(X)=\\frac{a+4b+c}{6}",
+      "prediction": "\\mu(X)=\\frac{a+4b+c}{6}",
+      "exact": true
+    },
+    {
+      "sample_id": "6dde8ed3db7e9fa4",
+      "reference": "\\varphi=\\frac{\\sqrt{5}+1}{2}",
+      "prediction": "\\varphi=\\frac{\\sqrt{5}+1}{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "328ec836feae9fcf",
+      "reference": "M_{1}\\equiv\\int d\\zeta\\frac{\\lambda(\\zeta)}{\\zeta^{2}}",
+      "prediction": "M_{1}\\equiv\\int d\\zeta\\frac{\\lambda(\\zeta)}{\\zeta^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "2c09a57024d10c86",
+      "reference": "\\chi=\\frac{n\\mu_{0}\\mu^{2}}{3k_{B}T}",
+      "prediction": "\\chi=\\frac{n\\mu_{0}\\mu^{2}}{3k_{B}T}",
+      "exact": true
+    },
+    {
+      "sample_id": "bb0929a8fa2f03f6",
+      "reference": "Z_{6}=Z_{3}\\times Z_{2}",
+      "prediction": "Z_{6}=Z_{3}\\times Z_{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "30f5960f2c321d07",
+      "reference": "1+3=4mod13",
+      "prediction": "1+3=4mod13",
+      "exact": true
+    },
+    {
+      "sample_id": "58a57d941445d3ba",
+      "reference": "\\tau_{a}=\\tau_{s}*\\frac{N_{a}}{N_{s}}",
+      "prediction": "\\tau_{a}=\\tau_{s}*\\frac{N_{a}}{N_{s}}",
+      "exact": true
+    },
+    {
+      "sample_id": "83fd0dab05359c1a",
+      "reference": "0,1,3,7,15,...",
+      "prediction": "0,1,3,7,15,...",
+      "exact": true
+    },
+    {
+      "sample_id": "5d4694e35e4ebad4",
+      "reference": "a<b>c",
+      "prediction": "a<b>c",
+      "exact": true
+    },
+    {
+      "sample_id": "1f8c1e6019d5a81d",
+      "reference": "E_{L}[u]=E_{M}[u]",
+      "prediction": "E_{L}[u]=E_{M}[u]",
+      "exact": true
+    },
+    {
+      "sample_id": "4fa1af9322b10bea",
+      "reference": "\\int\\frac{e^{-2x^{2}}}{x}",
+      "prediction": "\\int\\frac{e^{-2x^{2}}}{x}",
+      "exact": true
+    },
+    {
+      "sample_id": "c6b67cd343a559c8",
+      "reference": "\\{B^{(i)}\\}",
+      "prediction": "\\{B^{(i)}\\}",
+      "exact": true
+    },
+    {
+      "sample_id": "89e069d269ac6255",
+      "reference": "\\pi_{n}X=[S^{n},X]",
+      "prediction": "\\pi_{n}X=[S^{n},X]",
+      "exact": true
+    },
+    {
+      "sample_id": "28d7c244dd474980",
+      "reference": "G^{-1}=G,G^{0}=G_{0}",
+      "prediction": "G^{-1}=G,G^{0}=G_{0}",
+      "exact": true
+    },
+    {
+      "sample_id": "b1b64bb7d8857b34",
+      "reference": "**",
+      "prediction": "**",
+      "exact": true
+    },
+    {
+      "sample_id": "52f061f9ac347a2b",
+      "reference": "f(t)=t-sin(sint)",
+      "prediction": "f(t)=t-sin(sint)",
+      "exact": true
+    },
+    {
+      "sample_id": "f4d814c8f8c9d258",
+      "reference": "|T_{0}^{L}|+|T_{0}^{R}|",
+      "prediction": "|T_{0}^{L}|+|T_{0}^{R}|",
+      "exact": true
+    },
+    {
+      "sample_id": "873fa8dfb4a8e067",
+      "reference": "P(x)=|\\langle x_{0},x\\rangle|^{2}",
+      "prediction": "P(x)=|\\langle x_{0},x\\rangle|^{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "8eaa5c388f9b296e",
+      "reference": "s(t)=\\int_{0}^{t}dt^{\\prime}v(t^{\\prime})",
+      "prediction": "s(t)=\\int_{0}^{t}dt^{\\prime}v(t^{\\prime})",
+      "exact": true
+    },
+    {
+      "sample_id": "492ed026f56961f1",
+      "reference": "\\Omega=arg(-z_{2},z_{1})",
+      "prediction": "\\Omega=arg(-z_{2},z_{1})",
+      "exact": true
+    },
+    {
+      "sample_id": "b2aca2ef5dad3db4",
+      "reference": "M=S^{T}AB^{-1}A^{T}S",
+      "prediction": "M=S^{T}AB^{-1}A^{T}S",
+      "exact": true
+    },
+    {
+      "sample_id": "2fcc797b9458378e",
+      "reference": "F(t,x(t),\\dot{x}(t))",
+      "prediction": "F(t,x(t),\\dot{x}(t))",
+      "exact": true
+    },
+    {
+      "sample_id": "d44cac55c42ef4f6",
+      "reference": "(\\forall)\\frac{\\forall x.\\gamma(x)}{\\gamma(x^{\\prime})}",
+      "prediction": "(\\forall)\\frac{\\forall x.\\gamma(x)}{\\gamma(x^{\\prime})}",
+      "exact": true
+    },
+    {
+      "sample_id": "edacec215584ef9c",
+      "reference": "V_{0}\\oplus W_{0}=V_{-1}",
+      "prediction": "V_{0}\\oplus W_{0}=V_{-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "3306a951927aab04",
+      "reference": "\\bigcup_{n=1}^{\\infty}A_{n}\\in R",
+      "prediction": "\\bigcup_{n=1}^{\\infty}A_{n}\\in R",
+      "exact": true
+    },
+    {
+      "sample_id": "f048679d04746594",
+      "reference": "\\frac{1}{7}+\\frac{1}{14}+\\frac{1}{28}=\\frac{1}{4}",
+      "prediction": "\\frac{1}{7}+\\frac{1}{14}+\\frac{1}{28}=\\frac{1}{4}",
+      "exact": true
+    },
+    {
+      "sample_id": "e844ff2554cbcd85",
+      "reference": "L_{0}^{\\prime}=x_{2}^{\\prime}-x_{1}^{\\prime}",
+      "prediction": "L_{0}^{\\prime}=x_{2}^{\\prime}-x_{1}^{\\prime}",
+      "exact": true
+    },
+    {
+      "sample_id": "0ae0ab7019ee6abe",
+      "reference": "\\frac{y_{n}}{x_{n}}\\frac{X}{Y}=\\frac{x/x_{n}}{y/y_{n}}",
+      "prediction": "\\frac{y_{n}}{x_{n}}\\frac{X}{Y}=\\frac{x/x_{n}}{y/y_{n}}",
+      "exact": true
+    },
+    {
+      "sample_id": "bbd7f6429bbd3814",
+      "reference": "l_{n}=kl_{n}\\cdot\\frac{b_{n}}{b_{a}}\\cdot\\frac{s_{n}}{s_{a}}",
+      "prediction": "l_{n}=kl_{n}\\cdot\\frac{b_{n}}{b_{a}}\\cdot\\frac{s_{n}}{s_{a}}",
+      "exact": true
+    },
+    {
+      "sample_id": "6ec266497fce439c",
+      "reference": "I_{x}(M)/I_{x}^{n}(M)",
+      "prediction": "I_{x}(M)/I_{x}^{n}(M)",
+      "exact": true
+    },
+    {
+      "sample_id": "9fe8f6c3584010a4",
+      "reference": "(\\begin{matrix}1\\\\ \\frac{c}{\\rho}\\end{matrix}),(\\begin{matrix}1\\\\ -\\frac{c}{\\rho}\\end{matrix})",
+      "prediction": "(\\begin{matrix}1\\\\ \\frac{c}{\\rho}\\end{matrix}),(\\begin{matrix}1\\\\ -\\frac{c}{\\rho}\\end{matrix})",
+      "exact": true
+    },
+    {
+      "sample_id": "f9a8a15f5fc14eea",
+      "reference": "F=\\frac{1}{4\\pi\\epsilon_{r}\\epsilon_{0}}\\frac{q_{1}q_{2}}{r^{2}}",
+      "prediction": "F=\\frac{1}{4\\pi\\epsilon_{r}\\epsilon_{0}}\\frac{q_{1}q_{2}}{r^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "e255103cace52205",
+      "reference": "(\\frac{3}{\\sqrt{10}},\\frac{-1}{\\sqrt{6}},\\frac{4}{\\sqrt{3}},0)",
+      "prediction": "(\\frac{3}{\\sqrt{10}},\\frac{-1}{\\sqrt{6}},\\frac{4}{\\sqrt{3}},0)",
+      "exact": true
+    },
+    {
+      "sample_id": "d7308067723930df",
+      "reference": "X_{i}=[X_{1i};X_{2i}]",
+      "prediction": "X_{i}=[X_{1i};X_{2i}]",
+      "exact": true
+    },
+    {
+      "sample_id": "829b32ae72e56518",
+      "reference": "(\\Psi_{n}x)_{k}=CA^{k}x",
+      "prediction": "(\\Psi_{n}x)_{k}=CA^{k}x",
+      "exact": true
+    },
+    {
+      "sample_id": "e298b11b9b7f5c3f",
+      "reference": "a^{2}\\cdot(2\\sqrt{3}+\\frac{\\pi}{6}-3)",
+      "prediction": "a^{2}(2\\sqrt{3}+\\frac{\\pi}{6}-3)",
+      "exact": false
+    },
+    {
+      "sample_id": "a4610173f78116b9",
+      "reference": "\\Delta\\langle[B^{\\dagger}]^{J}B^{K}\\rangle",
+      "prediction": "\\Delta\\langle[B^{\\dagger}]^{J}B^{K}\\rangle",
+      "exact": true
+    },
+    {
+      "sample_id": "8ea7c442d210df8b",
+      "reference": "R_{12,34}=\\frac{V_{34}}{I_{12}}",
+      "prediction": "R_{12,34}=\\frac{V_{34}}{I_{12}}",
+      "exact": true
+    },
+    {
+      "sample_id": "42d409ba3477288e",
+      "reference": "\\frac{1}{2}(2-\\frac{6}{4})=\\frac{1}{4}",
+      "prediction": "\\frac{1}{2}(2-\\frac{6}{4})=\\frac{1}{4}",
+      "exact": true
+    },
+    {
+      "sample_id": "ae8464143969870a",
+      "reference": "\\underline{\\underline{A_{\\epsilon}}}^{T}=\\underline{\\underline{A_{\\sigma}}}^{-1}",
+      "prediction": "\\underline{\\underline{A_{\\epsilon}}}^{T}=\\underline{\\underline{A_{\\sigma}}}^{-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "86467d979ffb251f",
+      "reference": "(z_{1it},...,z_{kit})^{T}",
+      "prediction": "(z_{1it},...,z_{kit})^{T}",
+      "exact": true
+    },
+    {
+      "sample_id": "a0ea52913aeec96b",
+      "reference": "p_{n+1}=2+\\sum_{i=1}^{n}g_{i}",
+      "prediction": "p_{n+1}=2+\\sum_{i=1}^{n}g_{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "08ac15b95b20f464",
+      "reference": "f^{*}(\\frac{x^{*}}{a})",
+      "prediction": "f^{*}(\\frac{x^{*}}{a})",
+      "exact": true
+    },
+    {
+      "sample_id": "a3f3bc49c0c930da",
+      "reference": "E_{i}=C\\frac{M_{i}}{N_{i}}",
+      "prediction": "E_{i}=C\\frac{M_{i}}{N_{i}}",
+      "exact": true
+    },
+    {
+      "sample_id": "a6e48c68dc631e84",
+      "reference": "N_{1}^{c}=(\\frac{3}{4\\pi})^{1/2}",
+      "prediction": "N_{1}^{c}=(\\frac{3}{4\\pi})^{1/2}",
+      "exact": true
+    },
+    {
+      "sample_id": "68eb4306d5cb84af",
+      "reference": "F^{m}[x_{1},x_{2},...,x_{n}]",
+      "prediction": "F^{m}[x_{1},x_{2},...,x_{n}]",
+      "exact": true
+    },
+    {
+      "sample_id": "f0e9f7761e27c646",
+      "reference": "r_{Y,i}=y_{i}-\\langle w_{Y}^{*},z_{i}\\rangle",
+      "prediction": "r_{Y,i}=y_{i}-\\langle w_{Y}^{*},z_{i}\\rangle",
+      "exact": true
+    },
+    {
+      "sample_id": "82b4b98830bac089",
+      "reference": "f(x_{t},t)=x_{t}e^{\\theta t}",
+      "prediction": "f(x_{t},t)=x_{t}e^{\\theta t}",
+      "exact": true
+    },
+    {
+      "sample_id": "47e685a94c7ef963",
+      "reference": "\\frac{4}{3}\\pi p_{f}^{3}(\\vec{r})",
+      "prediction": "\\frac{4}{3}\\pi p_{f}^{3}(\\vec{r})",
+      "exact": true
+    },
+    {
+      "sample_id": "b1d6dc2366efdd95",
+      "reference": "I=\\frac{P_{0}}{\\Omega|r|^{2}}",
+      "prediction": "I=\\frac{P_{0}}{\\Omega|r|^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "73fc6eb651d55e2f",
+      "reference": "0=X_{0}\\le X_{t_{1}}\\le\\cdot\\cdot\\cdot",
+      "prediction": "0=X_{0}\\le X_{1}\\le\\cdot\\cdot\\cdot",
+      "exact": false
+    },
+    {
+      "sample_id": "b4cf948124235b9c",
+      "reference": "CO=\\frac{VO_{2}}{C_{a}-C_{v}}",
+      "prediction": "CO=\\frac{VO_{2}}{C_{a}-C_{v}}",
+      "exact": true
+    },
+    {
+      "sample_id": "4116669b16d15165",
+      "reference": "Da_{i}=a_{i}D+a_{i}^{\\prime}",
+      "prediction": "Da_{i}=a_{i}D+a_{i}^{\\prime}",
+      "exact": true
+    },
+    {
+      "sample_id": "6d6153aef947dfb4",
+      "reference": "[a_{1},a_{2},...,a_{n}]",
+      "prediction": "[a_{1},a_{2},...,a_{n}]",
+      "exact": true
+    },
+    {
+      "sample_id": "c4ecc7112957b78e",
+      "reference": "xN_{2}z\\phi_{1}=N_{1}\\phi_{2}z",
+      "prediction": "xN_{2}z\\phi_{1}=N_{1}\\phi_{2}z",
+      "exact": true
+    },
+    {
+      "sample_id": "e8ce9b04260b524b",
+      "reference": "t_{ik}=\\sum_{j}c_{ij}c_{jk}",
+      "prediction": "t_{ik}=\\sum_{j}c_{ij}c_{jk}",
+      "exact": true
+    },
+    {
+      "sample_id": "7e058cc1c2507c0c",
+      "reference": "\\lambda^{*}\\in BV[t_{0},t_{f}]",
+      "prediction": "\\lambda^{*}\\in BV[t_{0},t_{f}]",
+      "exact": true
+    },
+    {
+      "sample_id": "c8897c76e3a6249f",
+      "reference": "|h|^{\\frac{1}{2}}=r_{0}^{2}sin\\theta",
+      "prediction": "|h|^{\\frac{1}{2}}=r_{0}^{2}sin\\theta",
+      "exact": true
+    },
+    {
+      "sample_id": "fc497c055502604a",
+      "reference": "\\{u_{j}\\}_{j=1}^{p}\\in C^{p}",
+      "prediction": "\\{u_{j}\\}_{j=1}^{p}\\in C^{p}",
+      "exact": true
+    },
+    {
+      "sample_id": "58936b2cd63f3d1e",
+      "reference": "f^{\\prime}=f(\\frac{u^{\\prime}}{u}+\\frac{v^{\\prime}}{v})",
+      "prediction": "f^{\\prime}=f(\\frac{u^{\\prime}}{u}+\\frac{v^{\\prime}}{v})",
+      "exact": true
+    },
+    {
+      "sample_id": "90f51f32780d7e90",
+      "reference": "L_{r},L_{t},L_{L}/10",
+      "prediction": "L_{r},L_{t},L_{L}/10",
+      "exact": true
+    },
+    {
+      "sample_id": "5c49b7042557de71",
+      "reference": "U_{2n}=\\frac{2U_{n}u_{n}}{U_{n}+u_{n}}",
+      "prediction": "U_{2n}=\\frac{2U_{n}u_{n}}{U_{n}+u_{n}}",
+      "exact": true
+    },
+    {
+      "sample_id": "2f5237ad1b267210",
+      "reference": "x_{k+1}=x_{k}+\\alpha p_{k}",
+      "prediction": "x_{k+1}=x_{k}+\\alpha p_{k}",
+      "exact": true
+    },
+    {
+      "sample_id": "22ff4022f617d51d",
+      "reference": "(x_{i},y_{j};x_{i+1},y_{j+1})",
+      "prediction": "(x_{i},y_{j};x_{i+1},y_{j+1})",
+      "exact": true
+    },
+    {
+      "sample_id": "4045eb696c13f2ef",
+      "reference": "\\frac{dz}{dx}=\\alpha=\\frac{g^{\\prime}(0)}{f^{\\prime}(0)}",
+      "prediction": "\\frac{dz}{dx}=\\alpha=\\frac{g^{\\prime}(0)}{f^{\\prime}(0)}",
+      "exact": true
+    },
+    {
+      "sample_id": "14fcce767c061258",
+      "reference": "E_{d}=\\frac{P}{Q_{d}}\\times\\frac{dQ_{d}}{dP}",
+      "prediction": "E_{d}=\\frac{P}{Q_{d}}\\times\\frac{dQ_{d}}{dP}",
+      "exact": true
+    },
+    {
+      "sample_id": "2a396f0f5462d00b",
+      "reference": "\\frac{dx_{i}}{dt}=x_{i}f_{i}(x)",
+      "prediction": "\\frac{dx_{i}}{dt}=x_{i}f_{i}(x)",
+      "exact": true
+    },
+    {
+      "sample_id": "2f80a424ff58410c",
+      "reference": "r_{CM}=\\frac{1}{N}\\sum_{i=1}^{N}r^{(i)}",
+      "prediction": "\\gamma_{CM}=\\frac{1}{N}\\sum_{i=1}^{N}\\gamma^{(i)}",
+      "exact": false
+    },
+    {
+      "sample_id": "0f8caba52a726db5",
+      "reference": "\\tilde{u}=\\sum_{i=1}^{n}u_{i}\\tilde{\\omega}^{i}",
+      "prediction": "\\tilde{u}=\\sum_{i=1}^{n}u_{i}\\tilde{\\omega}^{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "fb929ec83fd8fa9c",
+      "reference": "R=\\frac{1}{M}\\sum_{i=1}^{n}m_{i}r_{i}",
+      "prediction": "R=\\frac{1}{M}\\sum_{i=1}^{n}m_{i}r_{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "df9a8a0e4ff55ed1",
+      "reference": "E[\\varphi]=\\int_{M}|d\\varphi|^{2}dV",
+      "prediction": "E[\\varphi]=\\int_{M}|d\\varphi|^{2}dV",
+      "exact": true
+    },
+    {
+      "sample_id": "eba258111a174f95",
+      "reference": "S_{Z}=B^{\\frac{1}{2}}\\cdot T_{Z}.",
+      "prediction": "S_{2}=B^{\\frac{1}{2}}\\cdot T_{2}",
+      "exact": false
+    },
+    {
+      "sample_id": "4ad1791c3ac4e823",
+      "reference": "a_{1}\\frac{r^{n}-1}{r-1}",
+      "prediction": "a_{1}\\frac{r^{n}-1}{r-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "961f1725c9619a97",
+      "reference": "\\omega_{\\{(k,i),(k^{\\prime},i^{\\prime}),(k^{\\prime\\prime},i^{\\prime\\prime})\\}}",
+      "prediction": "w_{\\{(k,i),(k^{\\prime},i^{\\prime}),(k^{\\prime\\prime},i^{\\prime\\prime})\\}}",
+      "exact": false
+    },
+    {
+      "sample_id": "0de4a0511cf93332",
+      "reference": "r_{1},r_{2},...,r_{100n}",
+      "prediction": "r_{1},r_{2},...,r_{100n}",
+      "exact": true
+    },
+    {
+      "sample_id": "14a8aeb5b23cb09c",
+      "reference": "\\frac{d^{2}\\theta}{dt^{2}}+1=0",
+      "prediction": "\\frac{d^{2}\\theta}{dt^{2}}+1=0",
+      "exact": true
+    },
+    {
+      "sample_id": "0c734ef611811291",
+      "reference": "D_{0}=\\frac{\\alpha^{2}h}{3n}I_{s}",
+      "prediction": "D_{0}=\\frac{\\alpha^{2}h}{3n}I_{s}",
+      "exact": true
+    },
+    {
+      "sample_id": "6e5d8965eea2fe34",
+      "reference": "\\alpha^{\\prime},\\alpha^{\\prime\\prime}\\in\\Phi^{+}(\\gamma)",
+      "prediction": "\\alpha^{\\prime},\\alpha^{\\prime\\prime}\\in\\Phi^{+}(\\gamma)",
+      "exact": true
+    },
+    {
+      "sample_id": "0779103d3ae48bea",
+      "reference": "\\frac{1}{(i\\omega-\\xi_{1})^{2}-\\xi_{2}^{2}}",
+      "prediction": "\\frac{1}{(i\\omega-\\xi_{1})^{2}-\\xi_{2}^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "a7626088950ed74f",
+      "reference": "D_{ii}=\\frac{\\sigma_{i}}{\\sigma_{i}^{2}+\\alpha^{2}}",
+      "prediction": "D_{ii}=\\frac{\\sigma_{i}}{\\sigma_{i}^{2}+\\alpha^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "7792ec7ed67b4a88",
+      "reference": "\\sum_{i=a+1}^{b}\\frac{1}{i}",
+      "prediction": "\\sum_{i=a+1}^{b}\\frac{1}{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "2df2fe901d05cfbb",
+      "reference": "dt=\\frac{r_{0}d\\phi}{1\\pm\\omega r_{0}}",
+      "prediction": "dt=\\frac{r_{0}d\\phi}{1\\pm\\omega r_{0}}",
+      "exact": true
+    },
+    {
+      "sample_id": "ce4a03a2e78b9c94",
+      "reference": "\\omega_{\\{(k,i),(k^{\\prime},i^{\\prime}),(k^{\\prime\\prime},i^{\\prime\\prime})\\}}",
+      "prediction": "\\omega_{\\{(k,i),(k^{\\prime},i^{\\prime}),(k^{\\prime\\prime},i^{\\prime\\prime})\\}}",
+      "exact": true
+    },
+    {
+      "sample_id": "e0a9a03632e1fecb",
+      "reference": "\\eta_{inh}=\\frac{ln\\eta_{rel}}{c}",
+      "prediction": "\\eta_{inh}=\\frac{ln\\eta_{rel}}{c}",
+      "exact": true
+    },
+    {
+      "sample_id": "c3d4650c929cd1f1",
+      "reference": "S_{ijk}\\rightarrow S_{ij}(\\omega_{k})",
+      "prediction": "S_{ijk}\\rightarrow S_{ij}(\\omega_{k})",
+      "exact": true
+    },
+    {
+      "sample_id": "46a4ab1c5a7793ab",
+      "reference": "I=\\frac{P}{A}=\\frac{P}{4\\pi r^{2}}",
+      "prediction": "I=\\frac{P}{A}=\\frac{P}{4\\pi r^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "8adec7e6e2a354a8",
+      "reference": "x^{\\prime}=\\sqrt{1-\\frac{v^{2}}{c^{2}}}",
+      "prediction": "x^{\\prime}=\\sqrt{1-\\frac{v^{2}}{c^{2}}}",
+      "exact": true
+    },
+    {
+      "sample_id": "cab2833a2228e8f7",
+      "reference": "I_{n}=[a_{n},b_{n}]",
+      "prediction": "I_{n}=[a_{n},b_{n}]",
+      "exact": true
+    },
+    {
+      "sample_id": "ff3b259c39318094",
+      "reference": "u^{\\pm i}\\rightarrow e^{\\pm i\\phi}u^{\\pm i}",
+      "prediction": "u^{\\pm i}\\rightarrow e^{\\pm i\\phi}u^{\\pm i}",
+      "exact": true
+    },
+    {
+      "sample_id": "6c925137e0e58279",
+      "reference": "S(w)=\\sum_{w_{i}>0}w_{i}",
+      "prediction": "S(w)=\\sum_{w_{i}>0}w_{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "07b600c18abe2d7a",
+      "reference": "\\int\\frac{e^{-2x^{2}}}{x}",
+      "prediction": "\\int\\frac{e^{-2x^{2}}}{x}",
+      "exact": true
+    },
+    {
+      "sample_id": "68950c9a443dc23e",
+      "reference": "E_{h}=\\alpha^{2}m_{e}c^{2}",
+      "prediction": "E_{h}=\\alpha^{2}m_{e}c^{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "db684248a959e337",
+      "reference": "2^{2^{2^{2^{2^{2}}}}}-3",
+      "prediction": "2^{2^{2^{2^{2^{2}}}}}-3",
+      "exact": true
+    },
+    {
+      "sample_id": "45066c0ee048f210",
+      "reference": "lim_{n\\rightarrow\\infty}x_{n}-a_{n}=0",
+      "prediction": "lim_{n\\rightarrow\\infty}x_{n}-a_{n}=0",
+      "exact": true
+    },
+    {
+      "sample_id": "de9162d8be204a11",
+      "reference": "B_{ij}=A_{ij}^{\\frac{1}{2}}",
+      "prediction": "B_{ij}=A_{ij}^{\\frac{1}{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "87aa38fdc9d3be37",
+      "reference": "H_{n}^{(r)}=\\sum_{k=1}^{n}H_{k}^{(r-1)}",
+      "prediction": "H_{n}^{(r)}=\\sum_{k=1}^{n}H_{k}^{(r-1)}",
+      "exact": true
+    },
+    {
+      "sample_id": "653967fdd473838b",
+      "reference": "M_{p}=(bd^{2}/4)\\sigma_{y}",
+      "prediction": "M_{p}=(bd^{2}/4)\\sigma_{y}",
+      "exact": true
+    },
+    {
+      "sample_id": "a00c5fa6b4ef6cf9",
+      "reference": "\\upsilon_{in}=\\upsilon_{s}\\frac{R_{in}}{R_{S}+R_{in}}",
+      "prediction": "V_{in}=V_{S}\\frac{R_{in}}{R_{S}+R_{in}}",
+      "exact": false
+    },
+    {
+      "sample_id": "6c488508afdb8676",
+      "reference": "af^{*}(\\frac{x^{*}}{a})",
+      "prediction": "af^{*}(\\frac{x^{*}}{a})",
+      "exact": true
+    },
+    {
+      "sample_id": "db61ac6189817ca0",
+      "reference": "\\sum_{i=1}^{n}W_{i}\\times F_{i}=",
+      "prediction": "\\sum_{i=1}^{n}W_{i}\\times F_{i}=",
+      "exact": true
+    },
+    {
+      "sample_id": "9fb85dbd5e24233d",
+      "reference": "\\frac{d^{2}x}{dt^{2}}+\\frac{k}{m}x=0",
+      "prediction": "\\frac{d^{2}x}{dt^{2}}+\\frac{k}{m}x=0",
+      "exact": true
+    },
+    {
+      "sample_id": "3776505931da8d2a",
+      "reference": "Q_{j}=\\frac{\\partial P}{\\partial\\theta^{j}}|_{\\theta=\\theta_{0}}",
+      "prediction": "Q_{j}=\\frac{\\partial P}{\\partial\\theta^{j}}|_{\\theta=\\theta_{0}}",
+      "exact": true
+    },
+    {
+      "sample_id": "d17f966134b8733b",
+      "reference": "\\phi^{\\prime}=\\frac{e\\phi}{T_{e}}",
+      "prediction": "\\phi^{\\prime}=\\frac{e\\phi}{T_{e}}",
+      "exact": true
+    },
+    {
+      "sample_id": "a6894e5aa7ab31a8",
+      "reference": "(\\frac{R}{M})^{j}P_{j}",
+      "prediction": "(\\frac{R}{M})^{j}P_{j}",
+      "exact": true
+    },
+    {
+      "sample_id": "3fca2cfc516820d4",
+      "reference": "P_{A}=\\sum_{i}\\langle u_{i},\\cdot\\rangle u_{i}",
+      "prediction": "P_{A}=\\sum_{i}\\langle u_{i},\\cdot\\rangle u_{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "c30aa72501fd0a9a",
+      "reference": "Y_{12}=\\frac{-Z_{12}}{|Z|}",
+      "prediction": "Y_{12}=\\frac{-Z_{12}}{|Z|}",
+      "exact": true
+    },
+    {
+      "sample_id": "7f4260b608df5cf9",
+      "reference": "\\int\\sqrt{1-x^{2}}dx",
+      "prediction": "\\int\\sqrt{1-x^{2}}dx",
+      "exact": true
+    },
+    {
+      "sample_id": "d44b20bffd140daf",
+      "reference": "\\Sigma_{k}^{P}=\\Sigma_{k+1}^{P}",
+      "prediction": "\\Sigma_{k}^{P}=\\Sigma_{k+1}^{P}",
+      "exact": true
+    },
+    {
+      "sample_id": "a1e2923dac814f89",
+      "reference": "\\zeta(s)=\\prod_{p\\in P}\\frac{1}{1-p^{-s}}",
+      "prediction": "\\zeta(s)=\\prod_{p\\in P}\\frac{1}{1-p^{-s}}",
+      "exact": true
+    },
+    {
+      "sample_id": "6408d139b7c69ae4",
+      "reference": "\\frac{1}{|A|}\\sum_{a\\in A}f(a)",
+      "prediction": "\\frac{1}{|A|}\\sum_{a\\in A}f(a)",
+      "exact": true
+    },
+    {
+      "sample_id": "3bfe2a05371645e2",
+      "reference": "x_{k+1}=x_{k}+\\frac{1}{m}",
+      "prediction": "x_{k+1}=x_{k}+\\frac{1}{m}",
+      "exact": true
+    },
+    {
+      "sample_id": "47d227ff597d1e2b",
+      "reference": "P=\\frac{W}{t}=\\frac{1}{2}\\frac{F^{2}}{m}t",
+      "prediction": "P=\\frac{W}{t}=\\frac{1}{2}\\frac{F^{2}}{m}t",
+      "exact": true
+    },
+    {
+      "sample_id": "ba9ae7366f8ae9d2",
+      "reference": "\\sigma_{kl}\\equiv\\frac{i}{2}[\\gamma_{k},\\gamma_{l}]",
+      "prediction": "\\sigma_{kl}\\equiv\\frac{i}{2}[\\gamma_{k},\\gamma_{l}]",
+      "exact": true
+    },
+    {
+      "sample_id": "c5699d983321b026",
+      "reference": "\\Phi=\\sum_{e}\\sum_{i=1}^{n_{e}}\\frac{c_{e}}{i}",
+      "prediction": "\\Phi=\\sum_{e}\\sum_{i=1}^{n_{e}}\\frac{c_{e}}{i}",
+      "exact": true
+    },
+    {
+      "sample_id": "8125a51a8666c43b",
+      "reference": "\\prod_{i\\subseteq\\Sigma}M_{i}/U",
+      "prediction": "\\prod_{i\\subseteq\\Sigma}M_{i}/U",
+      "exact": true
+    },
+    {
+      "sample_id": "50317140be08f04a",
+      "reference": "\\prod_{x}ax=Ca^{x}\\Gamma(x)",
+      "prediction": "\\prod_{x}ax=Ca^{x}\\Gamma(x)",
+      "exact": true
+    },
+    {
+      "sample_id": "2b3f220358976730",
+      "reference": "b^{2}=p^{2}+2pq+q^{2}",
+      "prediction": "b^{2}=p^{2}+2pq+q^{2}",
+      "exact": true
+    },
+    {
+      "sample_id": "164da554e1fa5e83",
+      "reference": "T_{t}=e^{t\\frac{d}{dx}}",
+      "prediction": "T_{t}=e^{t\\frac{d}{dx}}",
+      "exact": true
+    },
+    {
+      "sample_id": "adcdb73d18da5800",
+      "reference": "E(X_{i})=\\frac{nK_{i}}{N}",
+      "prediction": "E(X_{i})=\\frac{nK_{i}}{N}",
+      "exact": true
+    },
+    {
+      "sample_id": "d67be7a0c829f94f",
+      "reference": "\\sqrt{1},\\sqrt{2},\\sqrt{3},\\sqrt{4},\\sqrt{5}",
+      "prediction": "\\sqrt{1},\\sqrt{2},\\sqrt{3},\\sqrt{4},\\sqrt{5}",
+      "exact": true
+    },
+    {
+      "sample_id": "10f731d3a4043228",
+      "reference": "\\frac{\\partial V}{\\partial p_{1}}=-\\lambda x_{1}^{m}",
+      "prediction": "\\frac{\\partial V}{\\partial p_{1}}=-\\lambda x_{1}^{m}",
+      "exact": true
+    },
+    {
+      "sample_id": "06a9c0cef44ba669",
+      "reference": "\\sum_{w\\in V}f_{i}(u,w)=0",
+      "prediction": "\\sum_{w\\in V}f_{i}(u,w)=0",
+      "exact": true
+    },
+    {
+      "sample_id": "ed6c16ddf60e1af5",
+      "reference": "\\Omega=\\sqrt{|\\chi_{g,e}|^{2}+\\delta^{2}}",
+      "prediction": "\\Omega=\\sqrt{|\\chi_{g,e}|^{2}+\\delta^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "12d4141dc38607c6",
+      "reference": "(A^{-1})_{ji}=|A|_{ij}^{-1}",
+      "prediction": "(A^{-1})_{ji}=|A|_{ij}^{-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "8d798a93357c7a4c",
+      "reference": "\\psi=1-\\phi(\\frac{1-\\psi^{\\prime}}{\\phi^{\\prime}})",
+      "prediction": "\\psi=1-\\phi(\\frac{1-\\psi^{\\prime}}{\\phi^{\\prime}})",
+      "exact": true
+    },
+    {
+      "sample_id": "83c9e649e28c0888",
+      "reference": "ch(E)=\\sum e^{\\eta_{i}}",
+      "prediction": "ch(E)=\\sum e^{\\eta_{i}}",
+      "exact": true
+    },
+    {
+      "sample_id": "eb98dc504422da7e",
+      "reference": "\\frac{5\\cdot\\pi}{3(\\sqrt{6}+\\sqrt{2})}",
+      "prediction": "\\frac{5\\cdot\\pi}{3(\\sqrt{6}+\\sqrt{2})}",
+      "exact": true
+    },
+    {
+      "sample_id": "574600f696558ff8",
+      "reference": "L_{1}=\\frac{-(R_{M}+R_{S})}{sL_{M}}",
+      "prediction": "L_{1}=\\frac{-(R_{M}+R_{S})}{sL_{M}}",
+      "exact": true
+    },
+    {
+      "sample_id": "1f291a7bdf32fd53",
+      "reference": "\\partial_{x}\\eta=\\eta^{\\prime}",
+      "prediction": "\\partial_{x}\\eta=\\eta^{\\prime}",
+      "exact": true
+    },
+    {
+      "sample_id": "a0ee2d04be6a06f8",
+      "reference": "V=\\frac{n_{d}-1}{n_{F}-n_{C}}",
+      "prediction": "V=\\frac{n_{d}-1}{n_{F}-n_{C}}",
+      "exact": true
+    },
+    {
+      "sample_id": "026fd85034106735",
+      "reference": "T^{-1}=(T_{b}^{a})^{-1}",
+      "prediction": "T^{-1}=(T_{b}^{a})^{-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "468826a44c88208f",
+      "reference": "D_{x}=\\frac{1}{i}\\frac{\\partial}{\\partial x}",
+      "prediction": "D_{x}=\\frac{1}{i}\\frac{\\partial}{\\partial x}",
+      "exact": true
+    },
+    {
+      "sample_id": "87fda466366412d2",
+      "reference": "lim_{t\\rightarrow0^{+}}f(t)^{g(t)}=1",
+      "prediction": "lim_{t\\rightarrow0^{+}}f(t)^{g(t)}=1",
+      "exact": true
+    },
+    {
+      "sample_id": "ebbd5091bae2ef51",
+      "reference": "p(\\theta|X_{t},A_{t},O_{fg})",
+      "prediction": "p(\\theta|X_{t},A_{t},O_{fg})",
+      "exact": true
+    },
+    {
+      "sample_id": "1a70a5746d3296cd",
+      "reference": "\\frac{dx_{i}}{dt}=x_{i}f_{i}(x)",
+      "prediction": "\\frac{dx_{i}}{dt}=x_{i}f_{i}(x)",
+      "exact": true
+    },
+    {
+      "sample_id": "c389a13ae8836667",
+      "reference": "\\Pi=-\\tau_{ij}^{r}\\overline{S_{ij}}",
+      "prediction": "\\Pi=-\\tau_{ij}^{r}\\overline{S_{ij}}",
+      "exact": true
+    },
+    {
+      "sample_id": "e63c53ac68d8c0b6",
+      "reference": "\\Gamma=\\frac{\\partial\\Delta}{\\partial S}=\\frac{\\partial^{2}V}{\\partial S^{2}}",
+      "prediction": "\\Gamma=\\frac{\\partial\\Delta}{\\partial S}=\\frac{\\partial^{2}V}{\\partial S^{2}}",
+      "exact": true
+    },
+    {
+      "sample_id": "d44f2646732953fa",
+      "reference": "R(t)=\\frac{R_{+}-gR_{-}}{1-g}",
+      "prediction": "R(t)=\\frac{R_{+}-gR_{-}}{1-g}",
+      "exact": true
+    },
+    {
+      "sample_id": "22c42e44a0171fd7",
+      "reference": "\\sqrt{A^{*}A}=U|\\Lambda|U^{*}",
+      "prediction": "\\sqrt{A^{*}A}=U|\\Lambda|U^{*}",
+      "exact": true
+    },
+    {
+      "sample_id": "b53caaa1d5786cd7",
+      "reference": "|T_{0}^{L}|+|T_{0}^{R}|",
+      "prediction": "|T_{0}^{L}|+|T_{0}^{R}|",
+      "exact": true
+    },
+    {
+      "sample_id": "dc5da9b47cb6f2f0",
+      "reference": "(\\lambda_{i}^{+},\\lambda_{i}^{-})",
+      "prediction": "(\\lambda_{i}^{+},\\lambda_{i}^{-})",
+      "exact": true
+    },
+    {
+      "sample_id": "9b20d56b99a70803",
+      "reference": "\\underline{\\underline{A_{\\epsilon}}}^{T}=\\underline{\\underline{A_{\\sigma}}}^{-1}",
+      "prediction": "\\underline{\\underline{A_{\\epsilon}}}^{T}=\\underline{\\underline{A_{\\sigma}}}^{-1}",
+      "exact": true
+    },
+    {
+      "sample_id": "fe0e1f2f7cacf6dc",
+      "reference": "\\Lambda_{0}^{0}=\\Lambda_{1}^{1}=cosh\\phi",
+      "prediction": "\\Lambda_{0}^{0}=\\Lambda_{1}^{1}=cosh\\phi",
+      "exact": true
+    }
+  ]
+}

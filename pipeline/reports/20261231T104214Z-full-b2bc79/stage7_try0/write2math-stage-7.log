@@ -1,0 +1,64 @@
+[{"stream_name":"stderr","time":23.287379523,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":23.287426317,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.287431168,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.287433826,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":23.287436383,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":48.935359278,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":48.935384291,"data":"I0000 00:00:1798847184.658984       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":57.505893298,"data":"device: cuda gpus: 2 vram_gb: [14.56, 14.56]\n"}
+,{"stream_name":"stdout","time":57.505971359,"data":"base_model_path: /kaggle/input/notebooks/jat24in/write2math-stage-6/best_model\n"}
+,{"stream_name":"stderr","time":87.691679737,"data":"Config of the encoder: \u003cclass 'transformers.models.vit.modeling_vit.ViTModel'\u003e is overwritten by shared encoder config: ViTConfig {\n"}
+,{"stream_name":"stderr","time":87.691750284,"data":"  \"attention_probs_dropout_prob\": 0.0,\n"}
+,{"stream_name":"stderr","time":87.691757536,"data":"  \"encoder_stride\": 16,\n"}
+,{"stream_name":"stderr","time":87.691762676,"data":"  \"hidden_act\": \"gelu\",\n"}
+,{"stream_name":"stderr","time":87.691811333,"data":"  \"hidden_dropout_prob\": 0.0,\n"}
+,{"stream_name":"stderr","time":87.69182099,"data":"  \"hidden_size\": 768,\n"}
+,{"stream_name":"stderr","time":87.691826228,"data":"  \"image_size\": 448,\n"}
+,{"stream_name":"stderr","time":87.691831142,"data":"  \"initializer_range\": 0.02,\n"}
+,{"stream_name":"stderr","time":87.691836233,"data":"  \"intermediate_size\": 3072,\n"}
+,{"stream_name":"stderr","time":87.691841263,"data":"  \"layer_norm_eps\": 1e-12,\n"}
+,{"stream_name":"stderr","time":87.691846196,"data":"  \"model_type\": \"vit\",\n"}
+,{"stream_name":"stderr","time":87.691851137,"data":"  \"num_attention_heads\": 12,\n"}
+,{"stream_name":"stderr","time":87.691856135,"data":"  \"num_channels\": 1,\n"}
+,{"stream_name":"stderr","time":87.691863116,"data":"  \"num_hidden_layers\": 12,\n"}
+,{"stream_name":"stderr","time":87.691872179,"data":"  \"patch_size\": 16,\n"}
+,{"stream_name":"stderr","time":87.691876011,"data":"  \"qkv_bias\": false,\n"}
+,{"stream_name":"stderr","time":87.691879315,"data":"  \"transformers_version\": \"4.47.0\"\n"}
+,{"stream_name":"stderr","time":87.691882839,"data":"}\n"}
+,{"stream_name":"stderr","time":87.691886076,"data":"\n"}
+,{"stream_name":"stderr","time":87.693002143,"data":"Config of the decoder: \u003cclass 'transformers.models.trocr.modeling_trocr.TrOCRForCausalLM'\u003e is overwritten by shared decoder config: TrOCRConfig {\n"}
+,{"stream_name":"stderr","time":87.693015593,"data":"  \"activation_dropout\": 0.0,\n"}
+,{"stream_name":"stderr","time":87.69302084,"data":"  \"activation_function\": \"gelu\",\n"}
+,{"stream_name":"stderr","time":87.6930254,"data":"  \"add_cross_attention\": true,\n"}
+,{"stream_name":"stderr","time":87.693029975,"data":"  \"attention_dropout\": 0.0,\n"}
+,{"stream_name":"stderr","time":87.693055411,"data":"  \"bos_token_id\": 0,\n"}
+,{"stream_name":"stderr","time":87.693060191,"data":"  \"classifier_dropout\": 0.0,\n"}
+,{"stream_name":"stderr","time":87.693064496,"data":"  \"cross_attention_hidden_size\": 768,\n"}
+,{"stream_name":"stderr","time":87.693068309,"data":"  \"d_model\": 1024,\n"}
+,{"stream_name":"stderr","time":87.693071768,"data":"  \"decoder_attention_heads\": 16,\n"}
+,{"stream_name":"stderr","time":87.693075259,"data":"  \"decoder_ffn_dim\": 4096,\n"}
+,{"stream_name":"stderr","time":87.693078703,"data":"  \"decoder_layerdrop\": 0.0,\n"}
+,{"stream_name":"stderr","time":87.693082234,"data":"  \"decoder_layers\": 12,\n"}
+,{"stream_name":"stderr","time":87.693085666,"data":"  \"decoder_start_token_id\": 2,\n"}
+,{"stream_name":"stderr","time":87.693089147,"data":"  \"dropout\": 0.1,\n"}
+,{"stream_name":"stderr","time":87.693092591,"data":"  \"eos_token_id\": 2,\n"}
+,{"stream_name":"stderr","time":87.693096028,"data":"  \"init_std\": 0.02,\n"}
+,{"stream_name":"stderr","time":87.693099456,"data":"  \"is_decoder\": true,\n"}
+,{"stream_name":"stderr","time":87.693102976,"data":"  \"layernorm_embedding\": true,\n"}
+,{"stream_name":"stderr","time":87.693106591,"data":"  \"max_position_embeddings\": 1024,\n"}
+,{"stream_name":"stderr","time":87.693110231,"data":"  \"model_type\": \"trocr\",\n"}
+,{"stream_name":"stderr","time":87.693120747,"data":"  \"pad_token_id\": 1,\n"}
+,{"stream_name":"stderr","time":87.693138414,"data":"  \"scale_embedding\": false,\n"}
+,{"stream_name":"stderr","time":87.693140923,"data":"  \"transformers_version\": \"4.47.0\",\n"}
+,{"stream_name":"stderr","time":87.693143284,"data":"  \"use_cache\": false,\n"}
+,{"stream_name":"stderr","time":87.693145611,"data":"  \"use_learned_position_embeddings\": true,\n"}
+,{"stream_name":"stderr","time":87.693147984,"data":"  \"vocab_size\": 15000\n"}
+,{"stream_name":"stderr","time":87.693150281,"data":"}\n"}
+,{"stream_name":"stderr","time":87.693152484,"data":"\n"}
+,{"stream_name":"stderr","time":350.839699446,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":350.839773098,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":351.090881673,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":351.090909409,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":351.872106135,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":352.4729404,"data":"[NbConvertApp] Writing 438247 bytes to __results__.html\n"}
+]
