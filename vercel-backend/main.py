@@ -141,12 +141,15 @@ def _remove_long_strokes(ink: np.ndarray) -> np.ndarray:
     return ink
 
 
-def _page_line_crops(image: Image.Image) -> list[Image.Image]:
-    """Split a notebook page into handwritten rows and crop each row tightly."""
+def _page_line_crops(image: Image.Image) -> list[tuple[Image.Image, tuple[int, int, int, int]]]:
+    """Split a notebook page into handwritten rows and crop each row tightly.
+
+    Each item is the row crop plus its box (left, top, right, bottom) on the page.
+    """
     gray = np.asarray(image.convert("L"), dtype=np.uint8)
     height, width = gray.shape
     if height < 2 or width < 2:
-        return [image]
+        return [(image, (0, 0, image.width, image.height))]
     # A single recognized expression is nearly always wider than it is tall.
     # Page photos, even with desk margins, are square or portrait.
     # Keep that fast path for images with only one line, but do not reject a
@@ -160,7 +163,7 @@ def _page_line_crops(image: Image.Image) -> list[Image.Image]:
     active = row_ink >= max(2, round(width * 0.0015))
     active_rows = np.flatnonzero(active)
     if not len(active_rows):
-        return [image]
+        return [(image, (0, 0, image.width, image.height))]
 
     join_gap = max(5, round(height * 0.011))
     groups: list[tuple[int, int]] = []
@@ -180,11 +183,11 @@ def _page_line_crops(image: Image.Image) -> list[Image.Image]:
         and int(row_ink[top:bottom].sum()) >= max(5, round(width * 0.0015))
     ]
     if len(groups) < 2:
-        return [image]
+        return [(image, (0, 0, image.width, image.height))]
 
     content_columns = np.flatnonzero(ink.any(axis=0))
     if not len(content_columns):
-        return [image]
+        return [(image, (0, 0, image.width, image.height))]
     content_width = int(content_columns[-1] - content_columns[0] + 1)
 
     inks = [int(row_ink[top:bottom].sum()) for top, bottom in groups]
@@ -209,25 +212,31 @@ def _page_line_crops(image: Image.Image) -> list[Image.Image]:
         and inks[index] >= max(8, round(max_ink * 0.03))
     ]
     if len(substantial) < 2:
-        return [image]
+        return [(image, (0, 0, image.width, image.height))]
     # A single expression can split into row bands (a fraction, a sum with a
     # subscript, or limits on an integral). Split only when the bands are far
     # enough apart to be separate written lines, or when both bands span most
     # of the image width like two full lines on a tightly cropped page.
+    # Compare row gaps with the typical glyph height instead of the whole page
+    # height, so tightly spaced lines on a full page still count as separate
+    # rows. Parts of one expression (a fraction, limits on an integral, matrix
+    # rows) sit much closer together than a third of a line height.
+    sorted_heights = sorted(heights[index] for index in substantial)
+    line_gap = max(6, round(sorted_heights[len(sorted_heights) // 2] * 0.3))
     if len(substantial) == 2:
         gap = groups[substantial[1]][0] - groups[substantial[0]][1]
         if not (
             all(widths[index] >= round(width * 0.7) for index in substantial)
-            or gap >= max(12, round(height * 0.08))
+            or gap >= line_gap
         ):
-            return [image]
+            return [(image, (0, 0, image.width, image.height))]
     if len(substantial) >= 3:
         gaps = [
             groups[substantial[index + 1]][0] - groups[substantial[index]][1]
             for index in range(len(substantial) - 1)
         ]
-        if max(gaps, default=0) < max(12, round(height * 0.08)):
-            return [image]
+        if max(gaps, default=0) < line_gap:
+            return [(image, (0, 0, image.width, image.height))]
 
     # Attach dots, accents, and small marks to the closest real line when the
     # mark sits just above or below that line. Ignore stray marks far away.
@@ -256,7 +265,7 @@ def _page_line_crops(image: Image.Image) -> list[Image.Image]:
 
     bands = [tuple(merged[index]) for index in sorted(merged)]
     if len(bands) < 2:
-        return [image]
+        return [(image, (0, 0, image.width, image.height))]
 
     crops: list[Image.Image] = []
     for index, (top, bottom, left, right) in enumerate(bands):
@@ -270,24 +279,41 @@ def _page_line_crops(image: Image.Image) -> list[Image.Image]:
         crop_right = min(width, right + pad_x)
         if crop_right - crop_left < 8:
             crop_left, crop_right = 0, width
-        crops.append(image.crop((crop_left, crop_top, crop_right, crop_bottom)))
+        crops.append((
+            image.crop((crop_left, crop_top, crop_right, crop_bottom)),
+            (crop_left, crop_top, crop_right, crop_bottom),
+        ))
     return crops
 
 
-def _recognize_page(image: Image.Image) -> tuple[str, int]:
+def _recognize_page(image: Image.Image) -> tuple[str, int, list[list[float]]]:
     rows = _page_line_crops(image)
     if len(rows) > 20:
         raise ValueError("This page has more than 20 written lines. Split it into two images and try again.")
-    if len(rows) > 1:
+    crops = [crop for crop, _ in rows]
+    if len(crops) > 1:
         with ThreadPoolExecutor(max_workers=2) as pool:
-            expressions = list(pool.map(_recognize, rows))
+            expressions = list(pool.map(_recognize, crops))
     else:
-        expressions = [_recognize(rows[0])]
+        expressions = [_recognize(crops[0])]
     expressions = [expression.strip() for expression in expressions if expression.strip()]
     if len(expressions) <= 1:
-        return (expressions[0] if expressions else ""), len(rows)
+        return (expressions[0] if expressions else ""), len(crops), []
     separator = " " + "\\" * 2 + "\n"
-    return r"\begin{aligned}" + "\n" + separator.join(expressions) + "\n" + r"\end{aligned}", len(expressions)
+    latex = r"\begin{aligned}" + "\n" + separator.join(expressions) + "\n" + r"\end{aligned}"
+    boxes: list[list[float]] = []
+    if len(expressions) == len(rows):
+        width, height = image.size
+        boxes = [
+            [
+                round(left / width, 4),
+                round(top / height, 4),
+                round(right / width, 4),
+                round(bottom / height, 4),
+            ]
+            for _, (left, top, right, bottom) in rows
+        ]
+    return latex, len(expressions), boxes
 
 
 def _is_structurally_suspicious(latex: str) -> bool:
@@ -324,7 +350,7 @@ async def predict_from_bytes(file: bytes = File(...)) -> str:
 async def recognize(file: bytes = File(...)):
     try:
         with Image.open(BytesIO(file)) as image:
-            latex, line_count = _recognize_page(image)
+            latex, line_count, line_boxes = _recognize_page(image)
     except ValueError as error:
         return {"latex": "", "overall_conf": None, "tokens": [], "candidates": [], "suspicious": True, "possible_clarifications": [], "error": str(error)}
     except Exception as error:
@@ -338,6 +364,7 @@ async def recognize(file: bytes = File(...)):
         "candidates": [latex] if latex else [],
         "suspicious": suspicious,
         "line_count": line_count,
+        "line_boxes": line_boxes,
         "possible_clarifications": [],
     }
 

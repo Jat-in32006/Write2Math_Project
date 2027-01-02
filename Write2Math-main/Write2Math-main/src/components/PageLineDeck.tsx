@@ -10,12 +10,23 @@ function splitAlignedLines(latex: string): string[] {
     .replace(/\s*\\end\{(?:aligned|align\*?)\}\s*$/, '');
   const lines: string[] = [];
   let depth = 0;
+  let envDepth = 0;
   let start = 0;
   for (let index = 0; index < body.length; index += 1) {
     const char = body[index];
+    // Row breaks inside a nested environment (a matrix, cases, an array)
+    // belong to that environment, not to the page.
+    if (char === '\\' && body.startsWith('begin{', index + 1)) {
+      const close = body.indexOf('}', index + 7);
+      if (close !== -1) { envDepth += 1; index = close; continue; }
+    }
+    if (char === '\\' && body.startsWith('end{', index + 1)) {
+      const close = body.indexOf('}', index + 5);
+      if (close !== -1) { envDepth = Math.max(0, envDepth - 1); index = close; continue; }
+    }
     if (char === '{' && body[index - 1] !== '\\') depth += 1;
     else if (char === '}' && body[index - 1] !== '\\') depth = Math.max(0, depth - 1);
-    if (depth === 0 && char === '\\' && body[index + 1] === '\\') {
+    if (depth === 0 && envDepth === 0 && char === '\\' && body[index + 1] === '\\') {
       lines.push(body.slice(start, index).trim().replace(/^&\s*/, ''));
       index += 1;
       if (body[index + 1] === '[') {
@@ -99,9 +110,37 @@ function getLineCrops(imageData: string, count: number): Promise<string[]> {
   });
 }
 
-export function PageLineDeck({ latex, imageData, onLatexChange }: {
+function cropFromBoxes(imageData: string, boxes: number[][]): Promise<string[]> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const width = image.naturalWidth;
+        const height = image.naturalHeight;
+        resolve(boxes.map(([x0, y0, x1, y1]) => {
+          const sx = Math.max(0, Math.min(width - 1, Math.round(x0 * width)));
+          const sy = Math.max(0, Math.min(height - 1, Math.round(y0 * height)));
+          const sw = Math.max(1, Math.min(width - sx, Math.round((x1 - x0) * width)));
+          const sh = Math.max(1, Math.min(height - sy, Math.round((y1 - y0) * height)));
+          const canvas = document.createElement('canvas');
+          canvas.width = sw;
+          canvas.height = sh;
+          canvas.getContext('2d')?.drawImage(image, sx, sy, sw, sh, 0, 0, sw, sh);
+          return canvas.toDataURL('image/png');
+        }));
+      } catch {
+        resolve([]);
+      }
+    };
+    image.onerror = () => resolve([]);
+    image.src = imageData;
+  });
+}
+
+export function PageLineDeck({ latex, imageData, lineBoxes, onLatexChange }: {
   latex: string;
   imageData: string | null;
+  lineBoxes?: number[][];
   onLatexChange: (latex: string) => void;
 }) {
   const lines = useMemo(() => splitAlignedLines(latex), [latex]);
@@ -109,14 +148,21 @@ export function PageLineDeck({ latex, imageData, onLatexChange }: {
   const [editing, setEditing] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState<Set<number>>(() => new Set());
 
+  // Boxes from the server match the rows it actually read, so prefer them.
+  const boxKey = lineBoxes ? lineBoxes.map((box) => box.join(',')).join(';') : '';
   useEffect(() => {
     let cancelled = false;
     setReviewed(new Set());
     setEditing(null);
     if (!imageData || lines.length < 2) { setCrops([]); return; }
-    getLineCrops(imageData, lines.length).then((result) => { if (!cancelled) setCrops(result); });
+    const boxes = lineBoxes && lineBoxes.length === lines.length ? lineBoxes : null;
+    (boxes ? cropFromBoxes(imageData, boxes) : getLineCrops(imageData, lines.length)).then((result) => {
+      if (!cancelled) setCrops(result);
+    });
     return () => { cancelled = true; };
-  }, [imageData, lines.length]);
+    // boxKey stands for lineBoxes so a new array with the same boxes does not re-crop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [imageData, lines.length, boxKey]);
 
   if (lines.length < 2) return null;
   const updateLine = (index: number, value: string) => {

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import type { CorrectMathExpressionOutput } from '@/ai/flows/self-correction-flow';
-import { stripOuterMathDelimiters } from '@/lib/latex';
+import { normalizeMultilineLatex, stripOuterMathDelimiters } from '@/lib/latex';
 
 export const maxDuration = 300;
 
@@ -123,11 +123,21 @@ export async function POST(request: Request) {
       Array.isArray(possibleClarifications) &&
       possibleClarifications.length > 0;
 
-    const result: CorrectMathExpressionOutput & { lineCount?: number; recognitionWarning?: boolean } = {
-      latexExpression: latex,
+    const normalized = normalizeMultilineLatex(latex);
+    // Count lines from the final LaTeX, so the count always matches what the
+    // preview and the review deck can show.
+    const lineCount = normalized.lineCount;
+    const rawBoxes = Array.isArray(payload?.line_boxes) ? (payload.line_boxes as unknown[]) : [];
+    const lineBoxes = rawBoxes.length === lineCount && rawBoxes.every(
+      (box) => Array.isArray(box) && box.length === 4 && box.every((value) => typeof value === 'number')
+    ) ? (rawBoxes as number[][]) : undefined;
+
+    const result: CorrectMathExpressionOutput & { lineCount?: number; recognitionWarning?: boolean; lineBoxes?: number[][] } = {
+      latexExpression: normalized.latex,
       clarificationNeeded,
       possibleClarifications: clarificationNeeded ? (possibleClarifications as string[]) : [],
-      lineCount: typeof payload?.line_count === 'number' ? payload.line_count : undefined,
+      lineCount: lineCount || undefined,
+      lineBoxes,
       recognitionWarning: !!payload?.suspicious,
     };
 

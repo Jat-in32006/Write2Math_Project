@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/alert-dialog';
 
 interface MathOutputProps {
-  output: (CorrectMathExpressionOutput & { lineCount?: number; recognitionWarning?: boolean }) | null;
+  output: (CorrectMathExpressionOutput & { lineCount?: number; recognitionWarning?: boolean; lineBoxes?: number[][] }) | null;
   imageData: string | null;
   onClarificationSelect: (clarification: string) => void;
 }
@@ -258,7 +258,7 @@ export function MathOutput({ output, imageData, onClarificationSelect }: MathOut
         </div>
         <div className="typeset-result-scroll">
         {output?.lineCount && output.lineCount > 1 && editedLatex ? (
-          <PageLineDeck latex={editedLatex} imageData={imageData} onLatexChange={setEditedLatex} />
+          <PageLineDeck latex={editedLatex} imageData={imageData} lineBoxes={output.lineBoxes} onLatexChange={setEditedLatex} />
         ) : (
           <div
             ref={previewRef}

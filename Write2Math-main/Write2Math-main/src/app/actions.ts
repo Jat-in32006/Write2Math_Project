@@ -6,7 +6,7 @@ import { z } from 'zod';
 const imageSchema = z.string().startsWith('data:image/');
 
 export interface ActionState {
-  data: (CorrectMathExpressionOutput & { lineCount?: number; recognitionWarning?: boolean }) | null;
+  data: (CorrectMathExpressionOutput & { lineCount?: number; recognitionWarning?: boolean; lineBoxes?: number[][] }) | null;
   error: string | null;
 }
 
