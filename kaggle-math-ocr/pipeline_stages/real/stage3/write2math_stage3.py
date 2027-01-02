@@ -22,7 +22,7 @@ KAGGLE_OWNER = "jat24in"
 KERNEL_SLUG = "write2math-stage-3"
 PREV_KERNEL_SLUG = "write2math-stage-2"
 BASELINE_KERNEL_SLUG = ""
-STAGE_CONFIG = {'max_steps': 4500, 'max_examples': 220000, 'lr': 5e-06, 'warmup_ratio': 0.03, 'weight_decay': 0.01, 'lr_scheduler_type': 'linear', 'augment': True, 'include_cursive': True, 'cursive_dataset': 'Teklia/IAM-line', 'cursive_split': 'train', 'cursive_cap': 20000, 'cursive_repeats': 3}
+STAGE_CONFIG = {'max_steps': 4500, 'max_examples': 220000, 'lr': 5e-06, 'warmup_ratio': 0.03, 'weight_decay': 0.01, 'lr_scheduler_type': 'linear', 'augment': True, 'include_cursive': True, 'cursive_dataset': 'DataStudio/OCR_handwritting_HAT2023', 'cursive_split': 'train', 'cursive_cap': 50000, 'cursive_repeats': 1}
 HELDOUT_LABELS_JSON = r'''[]'''
 
 ROOT = Path('/kaggle/working')
