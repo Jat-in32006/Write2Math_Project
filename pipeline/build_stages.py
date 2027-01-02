@@ -143,7 +143,7 @@ def render(stage_info, smoke):
     script = script.replace('__KERNEL_SLUG__', kernel_slug)
     script = script.replace('__PREV_KERNEL_SLUG__', prev_slug)
     script = script.replace('__BASELINE_KERNEL_SLUG__', baseline_slug)
-    script = script.replace('__STAGE_CONFIG__', json.dumps(config))
+    script = script.replace('__STAGE_CONFIG__', repr(config))
     script = script.replace('__SMOKE__', 'True' if smoke else 'False')
     script = script.replace('__HELDOUT_LABELS_JSON__', HELDOUT_LABELS if stage == 7 else '[]')
 

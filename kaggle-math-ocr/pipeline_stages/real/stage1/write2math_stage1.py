@@ -22,7 +22,7 @@ KAGGLE_OWNER = "jat24in"
 KERNEL_SLUG = "write2math-stage-1"
 PREV_KERNEL_SLUG = ""
 BASELINE_KERNEL_SLUG = "write2math-stage-7"
-STAGE_CONFIG = {"max_steps": 4500, "max_examples": 220000, "lr": 5e-06, "warmup_ratio": 0.03, "weight_decay": 0.01, "lr_scheduler_type": "linear", "augment": false}
+STAGE_CONFIG = {'max_steps': 4500, 'max_examples': 220000, 'lr': 5e-06, 'warmup_ratio': 0.03, 'weight_decay': 0.01, 'lr_scheduler_type': 'linear', 'augment': False}
 HELDOUT_LABELS_JSON = r'''[]'''
 
 ROOT = Path('/kaggle/working')
