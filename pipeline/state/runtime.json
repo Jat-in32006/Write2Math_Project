@@ -1,472 +1,103 @@
 {
   "pipeline": "write2math-kaggle-7stage",
   "mode": "full",
-  "run_id": "20261231T104214Z-full-b2bc79",
-  "active": false,
-  "status": "SUCCEEDED",
-  "current_stage": 7,
-  "created_at": "2026-12-31T10:42:15.005779+00:00",
-  "updated_at": "2027-01-02T05:43:38.920869+00:00",
+  "run_id": "20270102T104445Z-full-4001b4",
+  "active": true,
+  "status": "RUNNING",
+  "current_stage": 1,
+  "created_at": "2027-01-02T10:44:45.670000+00:00",
+  "updated_at": "2027-01-02T10:44:49.472323+00:00",
   "stages": [
     {
       "stage": 1,
       "kernel": "jat24in/write2math-stage-1",
-      "status": "SUCCEEDED",
-      "version": "3",
-      "started_at": "2026-12-31T10:42:18.237982+00:00",
-      "finished_at": "2026-12-31T14:56:54.822149+00:00",
+      "status": "RUNNING",
+      "version": "4",
+      "started_at": "2027-01-02T10:44:49.472323+00:00",
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.95,
-        "prev_val_accuracy": 0.95,
-        "latest_val_accuracy": 0.945,
-        "improved": false,
-        "best_stage": 0,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          }
-        ],
-        "best_model_files": 10,
-        "best_model_bytes": 1194712882,
-        "trained_steps": 3500,
-        "train_examples": 60000,
-        "hard_symbol_examples": 0,
-        "augmentation": false,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 10926.421
-      },
-      "checkpoint": "best_model"
+      "metrics": null,
+      "checkpoint": null
     },
     {
       "stage": 2,
       "kernel": "jat24in/write2math-stage-2",
-      "status": "SUCCEEDED",
-      "version": "1",
-      "started_at": "2026-12-31T14:56:56.533687+00:00",
-      "finished_at": "2026-12-31T21:19:02.803477+00:00",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.95,
-        "prev_val_accuracy": 0.95,
-        "latest_val_accuracy": 0.95,
-        "improved": false,
-        "best_stage": 0,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 2,
-            "stage_name": "architecture_hyperparameter",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 0
-          }
-        ],
-        "best_model_files": 10,
-        "best_model_bytes": 1194712882,
-        "trained_steps": 3500,
-        "train_examples": 60000,
-        "hard_symbol_examples": 0,
-        "augmentation": false,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 10606.526
-      },
-      "checkpoint": "best_model"
+      "metrics": null,
+      "checkpoint": null
     },
     {
       "stage": 3,
       "kernel": "jat24in/write2math-stage-3",
-      "status": "SUCCEEDED",
-      "version": "1",
-      "started_at": "2026-12-31T21:19:04.414285+00:00",
-      "finished_at": "2027-01-01T02:02:57.929383+00:00",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.95,
-        "prev_val_accuracy": 0.95,
-        "latest_val_accuracy": 0.945,
-        "improved": false,
-        "best_stage": 0,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 2,
-            "stage_name": "architecture_hyperparameter",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 3,
-            "stage_name": "augmentation_synthetic",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          }
-        ],
-        "best_model_files": 10,
-        "best_model_bytes": 1194712882,
-        "trained_steps": 3500,
-        "train_examples": 60000,
-        "hard_symbol_examples": 0,
-        "augmentation": true,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 10613.004
-      },
-      "checkpoint": "best_model"
+      "metrics": null,
+      "checkpoint": null
     },
     {
       "stage": 4,
       "kernel": "jat24in/write2math-stage-4",
-      "status": "SUCCEEDED",
-      "version": "1",
-      "started_at": "2027-01-01T02:02:59.537346+00:00",
-      "finished_at": "2027-01-01T09:52:21.941185+00:00",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.955,
-        "prev_val_accuracy": 0.95,
-        "latest_val_accuracy": 0.955,
-        "improved": true,
-        "best_stage": 4,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 2,
-            "stage_name": "architecture_hyperparameter",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 3,
-            "stage_name": "augmentation_synthetic",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 4,
-            "stage_name": "difficult_symbols",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.955,
-            "improved": true,
-            "selected_stage": 4
-          }
-        ],
-        "best_model_files": 10,
-        "best_model_bytes": 1194712863,
-        "trained_steps": 3500,
-        "train_examples": 60000,
-        "hard_symbol_examples": 30000,
-        "augmentation": false,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 10213.39
-      },
-      "checkpoint": "best_model"
+      "metrics": null,
+      "checkpoint": null
     },
     {
       "stage": 5,
       "kernel": "jat24in/write2math-stage-5",
-      "status": "SUCCEEDED",
-      "version": "1",
-      "started_at": "2027-01-01T09:52:23.454428+00:00",
-      "finished_at": "2027-01-01T18:02:27.958826+00:00",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.955,
-        "prev_val_accuracy": 0.955,
-        "latest_val_accuracy": 0.95,
-        "improved": false,
-        "best_stage": 4,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 2,
-            "stage_name": "architecture_hyperparameter",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 3,
-            "stage_name": "augmentation_synthetic",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 4,
-            "stage_name": "difficult_symbols",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.955,
-            "improved": true,
-            "selected_stage": 4
-          },
-          {
-            "stage": 5,
-            "stage_name": "advanced_finetune",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 4
-          }
-        ],
-        "best_model_files": 10,
-        "best_model_bytes": 1194712863,
-        "trained_steps": 3500,
-        "train_examples": 60000,
-        "hard_symbol_examples": 0,
-        "augmentation": false,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 10204.073
-      },
-      "checkpoint": "best_model"
+      "metrics": null,
+      "checkpoint": null
     },
     {
       "stage": 6,
       "kernel": "jat24in/write2math-stage-6",
-      "status": "SUCCEEDED",
-      "version": "1",
-      "started_at": "2027-01-01T18:02:29.545359+00:00",
-      "finished_at": "2027-01-01T23:45:31.631531+00:00",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.955,
-        "prev_val_accuracy": 0.955,
-        "latest_val_accuracy": 0.955,
-        "improved": false,
-        "best_stage": 4,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 2,
-            "stage_name": "architecture_hyperparameter",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 3,
-            "stage_name": "augmentation_synthetic",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 4,
-            "stage_name": "difficult_symbols",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.955,
-            "improved": true,
-            "selected_stage": 4
-          },
-          {
-            "stage": 5,
-            "stage_name": "advanced_finetune",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 4
-          },
-          {
-            "stage": 6,
-            "stage_name": "hard_example_mining",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.955,
-            "improved": false,
-            "selected_stage": 4
-          }
-        ],
-        "best_model_files": 10,
-        "best_model_bytes": 1194712863,
-        "trained_steps": 3000,
-        "train_examples": 60000,
-        "hard_symbol_examples": 9,
-        "augmentation": false,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 8646.204
-      },
-      "checkpoint": "best_model"
+      "metrics": null,
+      "checkpoint": null
     },
     {
       "stage": 7,
       "kernel": "jat24in/write2math-stage-7",
-      "status": "SUCCEEDED",
-      "version": "1",
-      "started_at": "2027-01-01T23:45:33.303601+00:00",
-      "finished_at": "2027-01-02T05:43:38.920652+00:00",
+      "status": "PENDING",
+      "version": null,
+      "started_at": null,
+      "finished_at": null,
       "retries": 0,
       "push_failures": 0,
       "last_error": null,
-      "metrics": {
-        "val_accuracy": 0.955,
-        "best_stage": 4,
-        "validation_history": [
-          {
-            "stage": 1,
-            "stage_name": "baseline",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 2,
-            "stage_name": "architecture_hyperparameter",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 3,
-            "stage_name": "augmentation_synthetic",
-            "val_accuracy": 0.95,
-            "latest_val_accuracy": 0.945,
-            "improved": false,
-            "selected_stage": 0
-          },
-          {
-            "stage": 4,
-            "stage_name": "difficult_symbols",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.955,
-            "improved": true,
-            "selected_stage": 4
-          },
-          {
-            "stage": 5,
-            "stage_name": "advanced_finetune",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.95,
-            "improved": false,
-            "selected_stage": 4
-          },
-          {
-            "stage": 6,
-            "stage_name": "hard_example_mining",
-            "val_accuracy": 0.955,
-            "latest_val_accuracy": 0.955,
-            "improved": false,
-            "selected_stage": 4
-          }
-        ],
-        "final_benchmark_exact": 225,
-        "final_benchmark_total": 240,
-        "final_benchmark_accuracy": 0.9375,
-        "best_model_files": 10,
-        "best_model_bytes": 1194712863,
-        "device": "cuda",
-        "cuda_available": true,
-        "gpu_count": 2,
-        "vram_gb": [
-          14.56,
-          14.56
-        ],
-        "duration_seconds": 333.489,
-        "benchmark_report": "benchmark_report.json",
-        "pipeline_manifest": "pipeline_manifest.json",
-        "production_export": "production_export"
-      },
-      "checkpoint": "production_export"
+      "metrics": null,
+      "checkpoint": null
     }
   ]
 }
