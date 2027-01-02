@@ -426,6 +426,32 @@ def real_main():
     train_full = load_dataset('deepcopy/MathWriting-human', split='train')
     val_full = load_dataset('deepcopy/MathWriting-human', split='val')
     val_ds = val_full.shuffle(seed=20261226).select(range(min(400, len(val_full))))
+
+    # Optional: add cursive handwriting data to improve general handwriting coverage.
+    if bool(STAGE_CONFIG.get('include_cursive', False)):
+        try:
+            cursive_name = STAGE_CONFIG.get('cursive_dataset', 'Teklia/IAM-line')
+            cursive_split = STAGE_CONFIG.get('cursive_split', 'train')
+            cursive_ds = load_dataset(cursive_name, split=cursive_split)
+            # Normalize columns to image + latex.
+            columns = list(cursive_ds.column_names)
+            image_col = 'image' if 'image' in columns else columns[0]
+            text_col = 'text' if 'text' in columns else ('label' if 'label' in columns else ('transcription' if 'transcription' in columns else columns[1]))
+            keep = [image_col, text_col]
+            cursive_ds = cursive_ds.remove_columns([c for c in columns if c not in keep])
+            cursive_ds = cursive_ds.rename_columns({image_col: 'image', text_col: 'latex'})
+            # Cap cursive samples so they do not dominate the math data.
+            cap = int(STAGE_CONFIG.get('cursive_cap', 20000))
+            if len(cursive_ds) > cap:
+                cursive_ds = cursive_ds.shuffle(seed=seed).select(range(cap))
+            # Repeat cursive data so it has meaningful weight.
+            repeats = int(STAGE_CONFIG.get('cursive_repeats', 3))
+            if repeats > 1:
+                cursive_ds = concatenate_datasets([cursive_ds] * repeats)
+            train_full = concatenate_datasets([train_full, cursive_ds])
+            print(f'Added {len(cursive_ds)} cursive samples from {cursive_name}')
+        except Exception as exc:
+            print(f'WARNING: cursive data load failed, continuing with math only: {exc}')
     seed = 20261226 + STAGE
     max_examples = int(STAGE_CONFIG.get('max_examples', 60000))
     training_history = list(validation_history)
