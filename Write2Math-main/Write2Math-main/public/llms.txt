@@ -1,0 +1,19 @@
+# Write2Math
+
+> Write2Math converts handwritten math equations and full pages into editable LaTeX. Draw or upload a page, review the result, and copy the source.
+
+## What it does
+
+- Recognizes handwritten mathematical expressions and full pages of math.
+- Outputs editable LaTeX source.
+- Supports drawing input and image upload.
+- Runs in the browser and on the server.
+
+## Key pages
+
+- Home: https://write2math.vercel.app/
+- Sitemap: https://write2math.vercel.app/sitemap.xml
+
+## Contact
+
+For questions, see the project repository.

@@ -71,6 +71,21 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,400;1,500&display=swap"
           rel="stylesheet"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebApplication',
+              name: 'Write2Math',
+              url: 'https://write2math.vercel.app/',
+              description:
+                'Convert handwritten equations and full pages of math into editable LaTeX.',
+              applicationCategory: 'UtilitiesApplication',
+              operatingSystem: 'Web',
+            }),
+          }}
+        />
         <Script id="MathJax-config" strategy="beforeInteractive">
           {`window.MathJax = {
             loader: { load: ['[tex]/mathtools', '[tex]/extpfeil', '[tex]/unicode'] },
@@ -93,6 +108,20 @@ export default function RootLayout({
           referrerPolicy="no-referrer"
           strategy="afterInteractive"
         />
+        {process.env.NEXT_PUBLIC_GA_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );
