@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Preloader } from "@/components/Preloader";
@@ -100,6 +101,7 @@ export default function RootLayout({
         <Preloader />
         {children}
         <Toaster />
+        <Analytics />
         <Script
           id="MathJax-script"
           src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
