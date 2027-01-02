@@ -11,7 +11,7 @@ from huggingface_hub import hf_hub_download
 from PIL import Image
 from tokenizers import Tokenizer
 
-MODEL_ID = 'J2006/write2math-texteller-finetuned-v5'
+MODEL_ID = 'J2006/write2math-texteller-finetuned-v6'
 _engine = None
 _lock = threading.Lock()
 
@@ -90,7 +90,7 @@ class TexTeller:
         # Per-channel weights with 7-bit range (reduce_range). Full 8-bit
         # per-channel weights saturate on AVX2-only CPUs (no VNNI) and produce
         # garbage output on Vercel. The 7-bit range avoids that saturation.
-        self.decoder = ort.InferenceSession(assemble('decoder_step_pcr.int8.onnx', 26, prefix='pcr/', local_name='decoder_step_pcr_v5.int8.onnx'), opts, providers=['CPUExecutionProvider'])
+        self.decoder = ort.InferenceSession(assemble('decoder_step_pcr.int8.onnx', 26, prefix='pcr/', local_name='decoder_step_pcr_v6.int8.onnx'), opts, providers=['CPUExecutionProvider'])
         self.decoder_output_names = [output.name for output in self.decoder.get_outputs()]
         self.layers = (len(self.decoder.get_inputs()) - 2) // 4
         self.tokenizer = Tokenizer.from_file(fetch('tokenizer.json'))

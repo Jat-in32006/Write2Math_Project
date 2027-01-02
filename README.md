@@ -35,11 +35,11 @@ The workflow has three steps: write or upload, convert, then review and copy.
 
 ## Recognition model
 
-- The deployed recognizer is a fine-tuned TexTeller model, version 5.
+- The deployed recognizer is a fine-tuned TexTeller model, version 6.
 - Quantized INT8 ONNX files run on CPU, so no GPU is needed at request time.
-- Model files: [J2006/write2math-texteller-finetuned-v5](https://huggingface.co/J2006/write2math-texteller-finetuned-v5).
-- Benchmark on the 240-image MathWriting-human test sample: **226 of 240 exact matches (94.2%)**.
-  The previous version 4 scored 223 of 240 (92.9%) on the same sample.
+- Model files: [J2006/write2math-texteller-finetuned-v6](https://huggingface.co/J2006/write2math-texteller-finetuned-v6).
+- Benchmark on the 240-image MathWriting-human test sample: **225 of 240 exact matches (93.75%)**.
+  The previous version 5 scored 226 of 240 (94.2%) and version 4 scored 223 of 240 (92.9%) on the same sample.
 - This is a 240-image sample. Accuracy on other handwriting can be lower. The model can misread
   symbols that look alike, so always check the result.
 - For a multi-line page, the backend finds the text lines, recognizes each line, and joins them in
