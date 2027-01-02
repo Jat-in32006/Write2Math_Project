@@ -22,7 +22,7 @@ KAGGLE_OWNER = "jat24in"
 KERNEL_SLUG = "write2math-stage-2"
 PREV_KERNEL_SLUG = "write2math-stage-1"
 BASELINE_KERNEL_SLUG = ""
-STAGE_CONFIG = {"max_steps": 3500, "max_examples": 60000, "lr": 4e-06, "warmup_ratio": 0.05, "weight_decay": 0.02, "lr_scheduler_type": "linear", "augment": False}
+STAGE_CONFIG = {"max_steps": 4500, "max_examples": 220000, "lr": 4e-06, "warmup_ratio": 0.05, "weight_decay": 0.02, "lr_scheduler_type": "linear", "augment": false}
 HELDOUT_LABELS_JSON = r'''[]'''
 
 ROOT = Path('/kaggle/working')
@@ -425,7 +425,7 @@ def real_main():
 
     train_full = load_dataset('deepcopy/MathWriting-human', split='train')
     val_full = load_dataset('deepcopy/MathWriting-human', split='val')
-    val_ds = val_full.shuffle(seed=20261226).select(range(min(200, len(val_full))))
+    val_ds = val_full.shuffle(seed=20261226).select(range(min(400, len(val_full))))
     seed = 20261226 + STAGE
     max_examples = int(STAGE_CONFIG.get('max_examples', 60000))
     training_history = list(validation_history)

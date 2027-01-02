@@ -17,8 +17,8 @@ STAGES = [
         'slug_suffix': 'baseline',
         'title': 'Baseline',
         'config': {
-            'max_steps': 3500,
-            'max_examples': 60000,
+            'max_steps': 4500,
+            'max_examples': 220000,
             'lr': 5e-6,
             'warmup_ratio': 0.03,
             'weight_decay': 0.01,
@@ -33,8 +33,8 @@ STAGES = [
         'slug_suffix': 'architecture-and-hyperparameter',
         'title': 'Architecture and Hyperparameter',
         'config': {
-            'max_steps': 3500,
-            'max_examples': 60000,
+            'max_steps': 4500,
+            'max_examples': 220000,
             'lr': 4e-6,
             'warmup_ratio': 0.05,
             'weight_decay': 0.02,
@@ -49,8 +49,8 @@ STAGES = [
         'slug_suffix': 'augmentation-and-synthetic-handwriting',
         'title': 'Augmentation and Synthetic Handwriting',
         'config': {
-            'max_steps': 3500,
-            'max_examples': 60000,
+            'max_steps': 4500,
+            'max_examples': 220000,
             'lr': 5e-6,
             'warmup_ratio': 0.03,
             'weight_decay': 0.01,
@@ -65,8 +65,8 @@ STAGES = [
         'slug_suffix': 'difficult-mathematical-symbols',
         'title': 'Difficult Mathematical Symbols',
         'config': {
-            'max_steps': 3500,
-            'max_examples': 60000,
+            'max_steps': 4500,
+            'max_examples': 220000,
             'lr': 5e-6,
             'warmup_ratio': 0.03,
             'weight_decay': 0.01,
@@ -81,8 +81,8 @@ STAGES = [
         'slug_suffix': 'advanced-fine-tuning',
         'title': 'Advanced Fine-Tuning',
         'config': {
-            'max_steps': 3500,
-            'max_examples': 60000,
+            'max_steps': 4500,
+            'max_examples': 220000,
             'lr': 2e-6,
             'warmup_ratio': 0.05,
             'weight_decay': 0.02,
@@ -97,9 +97,9 @@ STAGES = [
         'slug_suffix': 'hard-example-mining',
         'title': 'Hard Example Mining',
         'config': {
-            'max_steps': 3000,
-            'max_examples': 60000,
-            'mine_examples': 300,
+            'max_steps': 4000,
+            'max_examples': 220000,
+            'mine_examples': 1200,
             'lr': 3e-6,
             'warmup_ratio': 0.03,
             'weight_decay': 0.01,
@@ -132,7 +132,7 @@ def render(stage_info, smoke):
     else:
         kernel_slug = f'write2math-stage-{stage}'
         prev_slug = f'write2math-stage-{stage - 1}' if stage > 1 else ''
-        baseline_slug = 'write2math-texteller-train-v4' if stage == 1 else ''
+        baseline_slug = 'write2math-stage-7' if stage == 1 else ''
         enable_gpu = True
         enable_internet = True
         config = stage_info['config']

@@ -51,15 +51,15 @@ Stop the local loop with Ctrl+C. This does not cancel Kaggle kernels. To stop th
 
 ## Stage chain
 
-1. Baseline: start from the v4 checkpoint and train on 60k examples.
+1. Baseline: start from the current production export and train on the full training pool (220k examples, 4,500 steps).
 2. Architecture and hyperparameters: new learning rate and weight decay.
 3. Augmentation and synthetic handwriting: rotation, contrast, stroke thickness and noise.
 4. Difficult symbols: balanced mix with D, Q, rho, gamma, overline, sums, integrals, fractions, roots and matrices.
 5. Advanced fine-tuning: lower learning rate, cosine schedule.
-6. Hard example mining: find wrong training examples with the current model, then train on them plus random examples.
+6. Hard example mining: find wrong training examples with the current model (1,200 mined), then train on them plus random examples.
 7. Final benchmark: score on the same 240 held-out images, select the best stage checkpoint and export the production model artifact.
 
-Every training stage evaluates on 200 validation examples from the MathWriting validation split. It passes forward the better of the new model and the previous best. The 240 test images are used only in Stage 7.
+Every training stage evaluates on 400 validation examples from the MathWriting validation split. It passes forward the better of the new model and the previous best. The 240 test images are used only in Stage 7.
 
 ## Safety rules
 

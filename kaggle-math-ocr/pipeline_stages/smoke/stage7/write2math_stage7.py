@@ -425,7 +425,7 @@ def real_main():
 
     train_full = load_dataset('deepcopy/MathWriting-human', split='train')
     val_full = load_dataset('deepcopy/MathWriting-human', split='val')
-    val_ds = val_full.shuffle(seed=20261226).select(range(min(200, len(val_full))))
+    val_ds = val_full.shuffle(seed=20261226).select(range(min(400, len(val_full))))
     seed = 20261226 + STAGE
     max_examples = int(STAGE_CONFIG.get('max_examples', 60000))
     training_history = list(validation_history)
